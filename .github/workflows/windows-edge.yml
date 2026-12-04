@@ -7,7 +7,11 @@ permissions:
   contents: read
 jobs:
   edge:
-    runs-on: windows-2025
+    strategy:
+      fail-fast: false
+      matrix:
+        windows: [windows-2025, windows-11-arm]
+    runs-on: ${{ matrix.windows }}
     timeout-minutes: 8
     steps:
       - name: Exercise the public review site in Microsoft Edge
