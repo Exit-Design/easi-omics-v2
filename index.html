@@ -1377,6 +1377,15 @@ html.flow .cp .cbox { color: #21122f; }
 html:not(.flow) .cpn[data-tab="application-process"] { overflow-x: clip; }
 @media (max-width: 340px) { html.flow .nf-pg { max-width: min(100%, 85vw); } }
 </style>
+<style>
+/* A narrow dark halo separates white lettering from bright video frames. */
+.s-hero .hero-h, .s-hero .hero-l, .s-hero .dn span,
+.s-calls .lbl, .s-calls .c-in {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 2px #1a0e28;
+  text-shadow: 0 0 2px #1a0e28;
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#site-content">Skip to content</a>
