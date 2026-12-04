@@ -151,10 +151,19 @@ jobs:
                   await delay(300);
                 }
                 assert.match(startup, /NVDA initialized/i, startup.slice(-3500));
-                await page.goto(root);
+                const home = root + '?nvda-heading=329700d4';
+                await page.goto(home);
+                for (let attempt = 0; attempt < 20; attempt++) {
+                  if (await page.locator('.hero-h').getAttribute('aria-label')) break;
+                  await delay(3000);
+                  await page.goto(home + '&attempt=' + attempt);
+                }
+                assert.equal(await page.locator('.hero-h').getAttribute('aria-label'),
+                  'Advancing multi-omics research across Europe');
                 await page.bringToFront();
                 await delay(1200);
-                await waitForSpeech(log, /heading.*level 1/i, () => native('48'));
+                await waitForSpeech(log, /'Advancing multi-omics research across Europe', 'heading', 'level 1'/i,
+                  () => native('48'));
                 await waitForSpeech(log, /Skip to content.*link/i,
                   () => page.getByRole('link',{name:'Skip to content'}).focus());
                 const pause = page.getByRole('button',{name:'Pause motion'});
@@ -164,13 +173,24 @@ jobs:
                 const menu = page.getByRole('button',{name:'Menu',exact:true});
                 await waitForSpeech(log, /Menu.*button.*collapsed/i, () => menu.focus());
                 await waitForSpeech(log, /Menu.*dialog|Our aim.*link/i, () => native('0D'));
-                await waitForSpeech(log, /Menu.*button.*collapsed/i, () => native('1B'));
+                await page.getByRole('link',{name:'Our aim',exact:true}).evaluate(link => {
+                  if (link !== document.activeElement) throw new Error('Focus did not reach the menu');
+                });
+                await waitForSpeech(log, /Close menu.*button|button.*expanded.*Close menu/i, () => native('10+09'));
+                const closeMenu = page.getByRole('button',{name:'Close menu',exact:true});
+                assert(await closeMenu.evaluate(button => button === document.activeElement));
+                await waitForSpeech(log, /'collapsed'|'Menu'.*button/i, () => native('0D'));
+                assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+                assert(await menu.evaluate(button => button === document.activeElement));
                 await page.goto(catalogue);
                 const card = page.getByRole('button',{name:'Genomics: Whole Genome Sequencing'});
                 await waitForSpeech(log, /Whole Genome Sequencing.*button/i, () => card.focus());
-                await native('0D');
-                await page.getByRole('button',{name:'Close',exact:true}).waitFor();
-                await waitForSpeech(log, /Whole Genome Sequencing.*button/i, () => native('1B'));
+                const closeService = page.getByRole('button',{name:'Close',exact:true});
+                await waitForSpeech(log, /'Close'.*button/i, () => native('0D'));
+                await closeService.waitFor();
+                assert(await closeService.evaluate(button => button === document.activeElement));
+                await waitForSpeech(log, /Whole Genome Sequencing.*button/i, () => native('0D'));
+                await closeService.waitFor({state:'hidden'});
                 assert(await card.evaluate(node => node === document.activeElement));
               });
             } finally {
