@@ -3286,8 +3286,15 @@ html[data-embed] .ptool,html[data-embed] .pt-stage{display:none !important}
       b.setAttribute('aria-expanded', 'false');
       cdet.hidden = true;
       root.classList.remove('cdet-open');
-      if (focus) b.focus({ preventScroll: true });
       chosen = null;
+      if (focus && document.activeElement !== b) {
+        // Let the browser expose the collapsed state before returning focus to the card.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (!chosen && document.activeElement === document.body && b.getClientRects().length) {
+            b.focus({ preventScroll: true });
+          }
+        }));
+      }
       request();
     };
     cp.querySelectorAll('.cd-hit').forEach(b => b.addEventListener('click', () => {
