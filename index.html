@@ -1353,6 +1353,30 @@ html.cdet-open .motion-toggle { display: none; }
 html.motion-paused .mn-tag, html.motion-paused .dn span { animation: none !important; }
 html.motion-paused .pm-a i { transition: none !important; }
 </style>
+<style>
+/* Preserve the approved type and artwork while meeting text contrast and target sizing. */
+.mn-l .off { color: #707070; }
+.ev-d .t12 { color: #535353; }
+.ev-i dt, .cp .cg-card .mono, .cp .cw .mono, #cdet .mono { color: #707070; }
+html.flow .mcard { --grey: #707070; }
+html.flow .cp, html.flow.in-call body { background-color: #8861a3; }
+html.flow .cp .ccat-q label, html.flow .cp .ccat section > .mono,
+html.flow .cp .cs-h, html.flow .cp .cg-tp > .mono { color: #fff; }
+html.flow .calv { width: min(calc(334 * var(--m)), 100vw); margin-left: calc((100% - min(calc(334 * var(--m)), 100vw)) / 2); }
+html.flow .pg { min-width: 24px; min-height: 24px; }
+html:not(.flow) .mn-l a, html:not(.flow) .mn-x a, html:not(.flow) .cm-l a, html:not(.flow) .cm-x a {
+  display: inline-flex; align-items: center; min-height: 24px;
+}
+</style>
+<style>
+html.flow .np-d { color: #707070; }
+html.flow .nf-l button { min-height: 24px; color: #fff; }
+html.flow .cg-50 { color: #fff; }
+.sc > .mono { color: #707070; }
+html.flow .cp .cbox { color: #21122f; }
+html:not(.flow) .cpn[data-tab="application-process"] { overflow-x: clip; }
+@media (max-width: 340px) { html.flow .nf-pg { max-width: min(100%, 85vw); } }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#site-content">Skip to content</a>
@@ -1478,7 +1502,7 @@ html.motion-paused .pm-a i { transition: none !important; }
     <div class="st">
       <span class="pm pm-a abs edge rv-fx" style="--x:86;--y:155.8;--h:7.7" aria-hidden="true"><i style="--sw:5;background-color:#fe0099"></i><i style="--sw:5;background-color:#0000ff"></i><i style="--sw:17;background-color:#ff6000"></i><i style="--sw:5;background-color:#00f056"></i></span>
       <p class="lbl t16">OUR AIM</p>
-      <div class="car" data-car aria-roledescription="carousel" aria-label="Our aim: four goals">
+      <div class="car" data-car role="group" aria-roledescription="carousel" aria-label="Our aim: four goals">
         <div class="car-t">
           <article class="car-s gcard">
             <div class="mcard">
@@ -1528,7 +1552,7 @@ html.motion-paused .pm-a i { transition: none !important; }
     <div class="st" style="--y0:86;--y1:989">
       <span class="pm pm-a abs edge rv-fx" style="--lx:324.4;--x:122.1;--y:180.4;--h:7.7" aria-hidden="true"><i style="--sw:5;background-color:#4800fc"></i><i style="--sw:17;background-color:#fff056"></i><i style="--sw:5;background-color:#ff0000"></i><i style="--sw:5;background-color:#000"></i></span>
       <h2 class="lbl abs bl t16 rv-fx" style="--x:324.4;--b:189.9">OUR OFFER</h2>
-      <div class="car ocar" data-car aria-roledescription="carousel" aria-label="Our offer">
+      <div class="car ocar" data-car role="group" aria-roledescription="carousel" aria-label="Our offer">
       <div class="ocards car-t">
         <article class="ocard abs rv-card car-s" style="--x:327.6;--y:303;--w:312.2;--h:435.2;--d:.05s" data-cx="327.6">
           <p class="mono abs bl t12" style="--x:17.5;--b:27.4">/0.1</p>
@@ -1619,7 +1643,7 @@ html.motion-paused .pm-a i { transition: none !important; }
       </div>
       <!-- phones: the partners, one card at a time -->
       <div class="m-only m-net">
-        <div class="car" data-car aria-roledescription="carousel" aria-label="Partners">
+        <div class="car" data-car role="group" aria-roledescription="carousel" aria-label="Partners">
           <div class="car-t">
             <article class="car-s np-l" aria-label="Partners">
               <ul class="np-acr"><li>CNAG</li><li>KUL</li><li>KTH</li><li>CRG</li><li>UU</li><li>UT</li><li>EATRIS</li></ul>
@@ -1700,7 +1724,7 @@ html.motion-paused .pm-a i { transition: none !important; }
     <div class="st">
       <span class="pm pm-a abs edge rv-fx" style="--x:86;--y:128;--h:7.7" aria-hidden="true"><i style="--sw:5;background-color:#fe0099"></i><i style="--sw:5;background-color:#0000ff"></i><i style="--sw:17;background-color:#ff6000"></i><i style="--sw:5;background-color:#00f056"></i></span>
       <p class="lbl t16">OUR NETWORK</p>
-      <div class="car" data-car data-car-p="flow" aria-roledescription="carousel" aria-label="Full life cycle">
+      <div class="car" data-car data-car-p="flow" role="group" aria-roledescription="carousel" aria-label="Full life cycle">
         <div class="car-t">
           <article class="car-s nf-0" aria-label="Full life cycle">
             <p class="nf-t">Together, they provide coordinated access to advanced genomics, transcriptomics, epigenomics and proteomics technologies, integrated data analysis, expert support and training.</p>
@@ -1959,7 +1983,7 @@ html.motion-paused .pm-a i { transition: none !important; }
 </main>
 
 <!-- ============ call 1: its own page, with the call menu on the left ============ -->
-<div class="cp" id="cp" data-tab="glance" tabindex="-1" aria-label="Call 1" hidden>
+<div class="cp" id="cp" role="main" data-tab="glance" tabindex="-1" aria-label="Call 1" hidden>
   <div class="cp-bg" aria-hidden="true"><i class="b-m on"></i><i class="b-b"></i><i class="b-t"></i></div>
   <nav class="cp-tb" aria-label="Call 1 pages">
     <div class="tb-in">
