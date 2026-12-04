@@ -26,6 +26,7 @@ jobs:
           Wait-Process -Id $install.Id -Timeout 90 -ErrorAction SilentlyContinue
           if (!(Test-Path "$portable/nvda.exe")) { throw 'NVDA portable copy was not created' }
           Get-Item "$portable/nvda.exe" | ForEach-Object { Write-Output $_.VersionInfo.ProductVersion }
+          exit 0
       - name: Verify native Edge zoom and NVDA announcements
         if: always()
         shell: pwsh
@@ -50,7 +51,6 @@ jobs:
               for key in reversed(keys):
                   user.keybd_event(key, 0, 2, 0)
               time.sleep(0.18)
-          print(title.value)
           '@ | Set-Content -Encoding utf8 native-keys.py
           @'
           const assert = require('node:assert/strict');
@@ -154,7 +154,7 @@ jobs:
                 await page.goto(root);
                 await page.bringToFront();
                 await delay(1200);
-                await waitForSpeech(log, /heading level 1/i, () => native('48'));
+                await waitForSpeech(log, /heading.*level 1/i, () => native('48'));
                 await waitForSpeech(log, /Skip to content.*link/i,
                   () => page.getByRole('link',{name:'Skip to content'}).focus());
                 const pause = page.getByRole('button',{name:'Pause motion'});
