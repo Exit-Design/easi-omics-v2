@@ -68,8 +68,7 @@ jobs:
                 assert.match(await fs.readFile(await download.path(), 'utf8'), /^BEGIN:VCALENDAR/);
               });
               await check('Catalogue search, service dialog and keyboard focus', async () => {
-                await page.goto(call);
-                await page.getByRole('link', { name: 'Catalogue of Services', exact: true }).filter({ visible: true }).first().click();
+                await page.goto(root + '#call-1/catalogue-of-services');
                 const field = page.getByRole('searchbox');
                 await field.fill('Whole Genome');
                 await field.press('Enter');
