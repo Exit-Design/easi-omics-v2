@@ -1386,6 +1386,17 @@ html:not(.flow) .cpn[data-tab="application-process"] { overflow-x: clip; }
   text-shadow: 0 0 2px #1a0e28;
 }
 </style>
+<style>
+/* Let timeline labels and dates wrap when a reader increases text spacing. */
+html.flow .cp .apt.t14 { grid-template-columns: minmax(0, max-content) minmax(0, max-content); }
+html.flow .cp .apt dt, html.flow .cp .apt dd { white-space: normal; overflow-wrap: anywhere; min-width: 0; }
+/* Future milestones remain readable without moving or redrawing the calendar. */
+.cal-l .dim { opacity: 1; }
+.cal-l .dim .mono { paint-order: stroke fill; -webkit-text-stroke: 1.5px #1a0e28; }
+html.flow .cv-m text, html.flow .cv-l text[opacity] {
+  opacity: 1; stroke: #1a0e28; stroke-width: 1.5px; paint-order: stroke fill;
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#site-content">Skip to content</a>
