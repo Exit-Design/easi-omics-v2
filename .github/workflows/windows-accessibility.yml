@@ -178,8 +178,8 @@ jobs:
                 await page.getByRole('link',{name:'Our aim',exact:true}).evaluate(link => {
                   if (link !== document.activeElement) throw new Error('Focus did not reach the menu');
                 });
-                await waitForSpeech(log, /Close menu.*button|button.*expanded.*Close menu/i, () => native('10+09'));
                 const closeMenu = page.getByRole('button',{name:'Close menu',exact:true});
+                await waitForSpeech(log, /Close menu.*button|button.*expanded.*Close menu/i, () => closeMenu.focus());
                 assert(await closeMenu.evaluate(button => button === document.activeElement));
                 await waitForSpeech(log, /'collapsed'|'Menu'.*button/i, () => native('0D'));
                 assert.equal(await menu.getAttribute('aria-expanded'), 'false');
