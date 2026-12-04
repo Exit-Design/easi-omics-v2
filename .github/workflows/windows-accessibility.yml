@@ -1,0 +1,187 @@
+name: Version 2 Edge zoom and NVDA
+on:
+  push:
+    branches: [qa/browser-compatibility]
+    paths: [.github/workflows/windows-accessibility.yml]
+permissions: {}
+jobs:
+  accessibility:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - name: Prepare Edge and portable NVDA
+        shell: pwsh
+        run: |
+          npm install --no-audit --no-fund --save-exact playwright@1.65.2
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          query user
+          $installer = Join-Path $PWD 'nvda-installer.exe'
+          Invoke-WebRequest 'https://download.nvaccess.org/releases/2026.3.2/nvda_2026.3.2.exe' -OutFile $installer
+          $signature = Get-AuthenticodeSignature $installer
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'NV Access') {
+            throw "Unexpected NVDA signer: $($signature.Status) $($signature.SignerCertificate.Subject)"
+          }
+          $portable = Join-Path $PWD 'nvda-portable'
+          $install = Start-Process $installer -ArgumentList @('--create-portable-silent', '--portable-path', "`"$portable`"") -PassThru
+          Wait-Process -Id $install.Id -Timeout 90 -ErrorAction SilentlyContinue
+          if (!(Test-Path "$portable/nvda.exe")) { throw 'NVDA portable copy was not created' }
+          Get-Item "$portable/nvda.exe" | ForEach-Object { Write-Output $_.VersionInfo.ProductVersion }
+      - name: Verify native Edge zoom and NVDA announcements
+        if: always()
+        shell: pwsh
+        run: |
+          @'
+          import ctypes
+          import sys
+          import time
+          from ctypes import wintypes
+
+          user = ctypes.windll.user32
+          user.GetForegroundWindow.restype = wintypes.HWND
+          foreground = user.GetForegroundWindow()
+          title = ctypes.create_unicode_buffer(512)
+          user.GetWindowTextW(foreground, title, len(title))
+          if "Edge" not in title.value and "EASI-OMICS" not in title.value:
+              raise RuntimeError(f"Native keyboard target is not Edge: {title.value!r}")
+          for chord in sys.argv[1:]:
+              keys = [int(value, 16) for value in chord.split("+")]
+              for key in keys:
+                  user.keybd_event(key, 0, 0, 0)
+              for key in reversed(keys):
+                  user.keybd_event(key, 0, 2, 0)
+              time.sleep(0.18)
+          print(title.value)
+          '@ | Set-Content -Encoding utf8 native-keys.py
+          @'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs/promises');
+          const path = require('node:path');
+          const { execFileSync, spawn } = require('node:child_process');
+          const { chromium } = require('playwright');
+
+          const root = 'https://exit-design.github.io/easi-omics-v2/';
+          const call = root + '#call-1/application-process';
+          const catalogue = root + '#call-1/catalogue-of-services';
+          const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+          const results = [];
+          async function check(name, run) {
+            try {
+              await run();
+              console.log('PASS ' + name);
+            } catch (error) {
+              results.push(name);
+              console.error('FAIL ' + name + '\n' + error.message);
+            }
+          }
+          function native(...keys) {
+            execFileSync('python', ['native-keys.py', ...keys], { stdio: 'pipe' });
+          }
+          async function waitForSpeech(log, pattern, action) {
+            const before = (await fs.readFile(log, 'utf8')).length;
+            await action();
+            let spoken = [];
+            for (let attempt = 0; attempt < 36; attempt++) {
+              const recent = (await fs.readFile(log, 'utf8')).slice(before);
+              spoken = recent.split(/\r?\n/).filter(line => line.startsWith('Speaking '));
+              if (spoken.some(line => pattern.test(line))) {
+                console.log('NVDA ' + spoken.filter(line => pattern.test(line)).join(' | '));
+                return;
+              }
+              await delay(250);
+            }
+            throw new Error('Expected NVDA speech ' + pattern + '; heard ' + JSON.stringify(spoken.slice(-12)));
+          }
+          (async () => {
+            const context = await chromium.launchPersistentContext('edge-profile', {
+              channel: 'msedge',
+              headless: false,
+              viewport: null,
+              args: ['--start-maximized', '--no-first-run']
+            });
+            let reader;
+            try {
+              const page = context.pages()[0];
+              page.setDefaultTimeout(10000);
+              await page.goto(root, {waitUntil:'domcontentloaded'});
+              await page.bringToFront();
+              await check('Edge browser zoom reaches 200% and layouts reflow', async () => {
+                native('11+30');
+                const size = () => page.evaluate(() => ({
+                  viewport: innerWidth, ratio: devicePixelRatio,
+                  content: document.documentElement.scrollWidth
+                }));
+                const initial = await size();
+                native(...Array(5).fill('11+6B'));
+                await page.waitForFunction(base => Math.abs(devicePixelRatio / base - 2) < 0.02, initial.ratio);
+                console.log('Edge zoom 100%', JSON.stringify(initial));
+                for (const [view, url] of [
+                  ['Home', root], ['Application', call], ['Catalogue', catalogue], ['404', root + 'qa-missing/page']
+                ]) {
+                  await page.goto(url, {waitUntil:'domcontentloaded'});
+                  const value = await size();
+                  console.log('Edge zoom 200% ' + view, JSON.stringify(value));
+                  assert(Math.abs(value.ratio / initial.ratio - 2) < 0.02);
+                  assert(value.viewport < initial.viewport * 0.55);
+                  assert(value.content <= value.viewport + 1, view + ' horizontally overflows');
+                }
+                await page.goto(catalogue);
+                const card = page.getByRole('button', {name:'Genomics: Whole Genome Sequencing'});
+                await card.click();
+                await page.getByRole('button', {name:'Close',exact:true}).click();
+                assert(await card.evaluate(node => node === document.activeElement));
+                native('11+30');
+                await page.waitForFunction(base => Math.abs(devicePixelRatio - base) < 0.02, initial.ratio);
+              });
+              await check('NVDA speaks headings, controls, state and service focus return', async () => {
+                const config = path.resolve('nvda-test-config');
+                const log = path.resolve('nvda-test.log');
+                await fs.mkdir(config, {recursive:true});
+                await fs.writeFile(path.join(config, 'nvda.ini'), [
+                  '[general]', 'showWelcomeDialogAtStartup = False', 'saveConfigurationOnExit = False',
+                  '[speech]', 'synth = espeak', '[update]', 'autoCheck = False'
+                ].join('\n'));
+                reader = spawn(path.resolve('nvda-portable/nvda.exe'), [
+                  '--minimal', '--config-path', config, '--log-file', log, '--log-level', '12'
+                ], {stdio:'ignore'});
+                reader.on('error', error => console.error(error.message));
+                let startup = '';
+                for (let attempt = 0; attempt < 60; attempt++) {
+                  startup = await fs.readFile(log, 'utf8').catch(() => '');
+                  if (/NVDA initialized/i.test(startup)) break;
+                  await delay(300);
+                }
+                assert.match(startup, /NVDA initialized/i, startup.slice(-3500));
+                await page.goto(root);
+                await page.bringToFront();
+                await delay(1200);
+                await waitForSpeech(log, /heading level 1/i, () => native('48'));
+                await waitForSpeech(log, /Skip to content.*link/i,
+                  () => page.getByRole('link',{name:'Skip to content'}).focus());
+                const pause = page.getByRole('button',{name:'Pause motion'});
+                await waitForSpeech(log, /Pause motion.*button/i, () => pause.focus());
+                await waitForSpeech(log, /'pressed'/i, () => native('20'));
+                assert.equal(await pause.getAttribute('aria-pressed'),'true');
+                const menu = page.getByRole('button',{name:'Menu',exact:true});
+                await waitForSpeech(log, /Menu.*button.*collapsed/i, () => menu.focus());
+                await waitForSpeech(log, /Menu.*dialog|Our aim.*link/i, () => native('0D'));
+                await waitForSpeech(log, /Menu.*button.*collapsed/i, () => native('1B'));
+                await page.goto(catalogue);
+                const card = page.getByRole('button',{name:'Genomics: Whole Genome Sequencing'});
+                await waitForSpeech(log, /Whole Genome Sequencing.*button/i, () => card.focus());
+                await native('0D');
+                await page.getByRole('button',{name:'Close',exact:true}).waitFor();
+                await waitForSpeech(log, /Whole Genome Sequencing.*button/i, () => native('1B'));
+                assert(await card.evaluate(node => node === document.activeElement));
+              });
+            } finally {
+              if (reader) reader.kill();
+              await context.close();
+            }
+            if (results.length) process.exitCode = 1;
+          })().catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          '@ | Set-Content -Encoding utf8 edge-accessibility.cjs
+          node edge-accessibility.cjs
+          exit $LASTEXITCODE
