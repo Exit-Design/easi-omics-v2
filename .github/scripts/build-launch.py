@@ -30,6 +30,12 @@ FOOTER_LINKS = {
     "privacy-policy": "Privacy and cookies",
     "accessibility": "Accessibility",
 }
+PLACEHOLDER_FILE = ROOT / "placeholders.json"
+CALL_STATUSES = {
+    "coming-soon": ("COMING SOON", "Planned Feb27"),
+    "open": ("APPLICATIONS OPEN", "Applications open"),
+    "closed": ("APPLICATIONS CLOSED", "Applications closed"),
+}
 
 REVIEW_NOTICES = {
     "legal-information": """<p>This website is a Version 2 review of the EASI-OMICS project website. The project is coordinated by CNAG, a public-law consortium based at Baldiri Reixac 4, Tower I, Parc Científic de Barcelona, 08028 Barcelona, Spain.</p>
@@ -86,6 +92,138 @@ def add_notice(page, route, body):
     if route == "accessibility":
         return replace_one(page, '\n<style>\nhtml[data-embed]', f'\n{article}\n\n<style>\nhtml[data-embed]')
     return substitute_one(rf'<article class="doc" id="{route}".*?</article>', lambda _: article, page)
+
+
+def load_placeholders(file):
+    settings = json.loads(PLACEHOLDER_FILE.read_text(encoding="utf-8"))
+    provided = json.loads(file.read_text(encoding="utf-8"))
+    if not isinstance(provided, dict) or set(provided) - set(settings):
+        raise ValueError("Use the keys in placeholders.json")
+    for key, raw in provided.items():
+        if not isinstance(raw, str):
+            raise ValueError(f"{key} must be a string")
+        value = raw.strip()
+        if key == "call_1_status" and value not in CALL_STATUSES:
+            raise ValueError(f"{key} must be one of {', '.join(CALL_STATUSES)}")
+        if value and key not in {"call_1_qa_date", "call_1_status"}:
+            uri = urlsplit(value)
+            web = uri.scheme == "https" and uri.hostname and not uri.username and not any(c.isspace() for c in value)
+            email = key in {"call_1_technical_enquiries", "call_1_analysis_contacts"} and re.fullmatch(
+                r"mailto:[^\s?@<>]+@[^\s?@<>]+", value
+            )
+            if not (web or email):
+                raise ValueError(f"{key} requires an HTTPS URL" + (" or an email link" if not key.endswith("_url") else ""))
+        settings[key] = value
+    return settings
+
+
+def apply_placeholders(page, settings):
+    def destination(key, body, attrs="", label=None):
+        value = settings[key]
+        if value:
+            target = f'href="{escape(value, quote=True)}"'
+            status = ""
+        else:
+            target = 'role="link" aria-disabled="true"'
+            status = ' <small class="placeholder-status">Soon</small>'
+        if label:
+            target += f' aria-label="{escape(label + ("" if value else " — coming soon"), quote=True)}"'
+        return f'<a{attrs} {target} data-placeholder="{key}">{body}{status}</a>'
+
+    secondary = {
+        "Newsletter": "newsletter_url",
+        "LinkedIn": "linkedin_url",
+        "Blue Sky": "bluesky_url",
+    }
+    for label, key in secondary.items():
+        label = re.escape(label)
+        pattern = rf'<a class="ar" href="#">(<span class="aw" aria-hidden="true">→</span> <span class="u">{label}</span>)</a>'
+        page, count = re.subn(pattern, lambda m: destination(key, m[1], ' class="ar"'), page)
+        if count != 2:
+            raise ValueError(f"Expected two menu/footer placements for {key}")
+    page = substitute_one(r'<a( class="fb fb-n abs rv-card") href="#"( style="[^"]+")>(.*?)</a>',
+                          lambda m: destination("newsletter_url", m[3], m[1] + m[2]), page)
+    page = replace_one(page, '<span class="pend">News</span>', destination("news_url", "News"))
+    page = replace_one(page, '<li class="off mn-c" style="--n:8"><span>Success stories</span></li>',
+                       '<li class="mn-c" style="--n:8"><a href="#stories">Success stories</a></li>')
+
+    for number in (2, 3):
+        key = f"call_{number}_url"
+        menu = f'<li class="off mn-c" style="--n:{number + 3}"><span>Call for Proposal {number}</span></li>'
+        link = destination(key, f"Call for Proposal {number}")
+        page = replace_one(page, menu, f'<li class="mn-c" style="--n:{number + 3}">{link}</li>')
+        if settings[key]:
+            page = replace_one(
+                page, f'Call {number}<br><span class="cc-t">To be announced</span>',
+                destination(key, f'Call {number}<br><span class="cc-t">View call details</span>'),
+            )
+
+    for site_key, label, old in (
+        ("call_1_application_url", "ARIA platform", '<span class="u pend">ARIA Platform</span>'),
+        ("call_1_notifications_url", "Subscribe to Call 1 notifications", '<span class="u pend">Subscribe to Call 1 Notification</span>'),
+        ("call_1_technical_enquiries", "Technical enquiries", '<span class="u pend">Technical enquiries</span>'),
+    ):
+        page = replace_one(page, old, destination(site_key, label, ' class="u"'))
+    page = replace_one(page, 'Complete the proposal template</span></li>',
+                       destination("call_1_proposal_template_url", "Complete the proposal template", ' class="u"') + '</span></li>')
+    page = replace_one(page, '<span role="cell">[Insert URL]</span>',
+                       '<span role="cell"><a class="u" href="#call-1/catalogue-of-services">View the catalogue</a></span>')
+    page = replace_one(page, '<span role="cell">[?????]</span>',
+                       '<span role="cell">' + destination("call_1_analysis_contacts", "Analysis contacts", ' class="u"') + '</span>')
+    page = replace_one(page,
+                       'ARIA application platform</span><span role="cell"><a href="mailto:emanuelaoldoni@eatris.eu">emanuelaoldoni@eatris.eu</a>',
+                       'ARIA application platform</span><span role="cell">' + destination("call_1_application_url", "Open ARIA", ' class="u"'))
+    page = replace_one(page, '<a href="https://www.easi-omics.eu" target="_blank" rel="noopener">www.easi-omics.eu</a>',
+                       destination("official_website_url", "Official website", ' class="u"'))
+    date = settings["call_1_qa_date"]
+    info = escape(date) if date else "Date to be confirmed"
+    if settings["call_1_qa_url"]:
+        info = destination("call_1_qa_url", escape(date or "Session details"), ' class="u"')
+    page = replace_one(page, '<dt>Info &amp; Q&amp;A session</dt><dd>TBC</dd>',
+                       f'<dt>Info &amp; Q&amp;A session</dt><dd>{info}</dd>')
+    page = replace_one(page, 'Prospective applicants may attend an open information and Q&amp;A session that will be held on XXXX.',
+                       f'Information and Q&amp;A session. {info}.')
+    if settings["call_1_calendar_url"]:
+        page = substitute_one(r'<a class="ar" href="data:text/calendar[^"]+" download="easi-omics-call-1\.ics" data-ics>',
+                              f'<a class="ar" href="{escape(settings["call_1_calendar_url"], quote=True)}">', page)
+        page = replace_one(page, 'Sync Application Schedule to your calendar (.ics)', 'Call 1 calendar (.ics)')
+    else:
+        page = replace_one(page, 'APPLICATION PROCESS TIMELINE</h2>', 'APPLICATION PROCESS TIMELINE (PROVISIONAL)</h2>')
+        page = replace_one(page, 'Sync Application Schedule to your calendar (.ics)', 'Download provisional calendar (.ics)')
+    badge, menu_status = CALL_STATUSES[settings["call_1_status"]]
+    page = replace_one(page, '>Opening Feb27</span>', f'>{menu_status}</span>')
+    page = page.replace('>COMING SOON</span>', f'>{badge}</span>')
+
+    events = {
+        "event_cnag_symposium_url": "CNAG symposium",
+        "event_bmc_congress_url": "BMC Congress",
+        "event_festival_of_genomics_url": "Festival of Genomics and Biodata",
+        "event_black_pearl_awards_url": "Black Pearl Awards",
+    }
+    wrapper = '<span class="ev-l abs bl t12" style="--x:909;--b:67.1">'
+    old_event_link = wrapper + '<span class="u pend">Link</span></span>'
+    parts = page.split(old_event_link)
+    if len(parts) != len(events) + 1:
+        raise ValueError("Expected one previously unavailable link per event")
+    page = parts[0] + "".join(
+        wrapper + destination(key, "Details", ' class="u"', f"Details for {name}" if settings[key] else None) + '</span>' + part
+        for (key, name), part in zip(events.items(), parts[1:])
+    )
+    page = substitute_one(
+        r'<button class="ev-more abs rv-fx" type="button"( style="[^"]+") aria-label="More events" aria-disabled="true">(.+?)</button>',
+        lambda m: destination("more_events_url", m[2], ' class="ev-more abs rv-fx"' + m[1], "More events"),
+        page,
+    )
+    for story, organisation in (("organoids", "Institute of Molecular Oncology"), ("parkinsons", "SynaptiQ Diagnostics S.L.")):
+        page = replace_one(page, f'<a class="u" href="#">{organisation}</a>',
+                           destination(f"story_{story}_organisation_url", organisation, ' class="u"'))
+        heading = "Multi-omics predictors" if story == "organoids" else "Blood-based multi-omics"
+        page = substitute_one(
+            rf'<a class="sc-a abs" href="#"( style="[^"]+") aria-label="({heading}[^"]+)">(.+?)</a>',
+            lambda m: destination(f"story_{story}_url", m[3], ' class="sc-a abs"' + m[1], m[2]),
+            page,
+        )
+    return page
 
 
 def connect_routes(page, mount):
@@ -204,6 +342,8 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "launch-candidate")
     parser.add_argument("--source", type=Path, default=SOURCE,
                         help="Directory holding the approved Version 2 source and static assets")
+    parser.add_argument("--placeholders", type=Path, default=PLACEHOLDER_FILE,
+                        help="JSON file of confirmed links and the Q&A date")
     parser.add_argument("--approved-notices", type=Path,
                         help="Directory holding CNAG-approved HTML body fragments for legal-information, privacy-policy and accessibility")
     args = parser.parse_args()
@@ -227,13 +367,13 @@ def main():
             parser.error("Approved notice fragments must contain the final approved text")
     indexable = bool(args.approved_notices)
 
+    try:
+        settings = load_placeholders(args.placeholders)
+    except (ValueError, OSError) as exc:
+        parser.error(str(exc))
     page = (args.source / "index.html").read_text(encoding="utf-8")
     page = re.sub(r'(src|data-v|href)="(assets/|favicon\.)', rf'\1="{mount}\2', page)
-    page = re.sub(
-        r'<a([^>]*?) href="#"([^>]*>[^\n]*?(?:Newsletter|LinkedIn|Blue Sky)[^\n]*?</a>)',
-        r'<a\1 role="link" aria-disabled="true"\2',
-        page,
-    )
+    page = apply_placeholders(page, settings)
     page = replace_one(page, '<div class="ccat">', '<div class="ccat">\n      <h1 class="launch-sr-only">Catalogue of Services</h1>')
     for route, body in notices.items():
         page = add_notice(page, route, body)
@@ -253,6 +393,12 @@ html.flow .cp .cg-com, html.flow .cp .cg-com .mono { color:#21122f; }
 html.flow .cp .cflow .ct-r > span, html.flow .cp .cflow .ct-r > span + span:not(:empty),
 html.flow .cp .cflow .ct-r .c50, html.flow .cp .cflow .ct-r a { color:#21122f; }
 html.flow .cp .cflow .cn-h { color:#fff; }
+.placeholder-status { display:inline-block; margin-inline-start:.35em; font-size:.8em; font-weight:400; text-decoration:none; white-space:nowrap; }
+[data-placeholder][aria-disabled] { cursor:default; }
+.fb-n .placeholder-status { position:absolute; inset-block-start:12%; inset-inline-end:7%; font-size:clamp(10px,1vw,14px); }
+.sc-a .placeholder-status, .ev-more .placeholder-status { position:absolute; top:100%; right:0; margin:0; font-size:11px; }
+.ev-more { color:inherit; }
+.ev-more[href] { cursor:pointer; }
 .launch-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 </style>
 <noscript><style>

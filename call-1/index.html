@@ -1408,6 +1408,12 @@ html.flow .cp .cg-com, html.flow .cp .cg-com .mono { color:#21122f; }
 html.flow .cp .cflow .ct-r > span, html.flow .cp .cflow .ct-r > span + span:not(:empty),
 html.flow .cp .cflow .ct-r .c50, html.flow .cp .cflow .ct-r a { color:#21122f; }
 html.flow .cp .cflow .cn-h { color:#fff; }
+.placeholder-status { display:inline-block; margin-inline-start:.35em; font-size:.8em; font-weight:400; text-decoration:none; white-space:nowrap; }
+[data-placeholder][aria-disabled] { cursor:default; }
+.fb-n .placeholder-status { position:absolute; inset-block-start:12%; inset-inline-end:7%; font-size:clamp(10px,1vw,14px); }
+.sc-a .placeholder-status, .ev-more .placeholder-status { position:absolute; top:100%; right:0; margin:0; font-size:11px; }
+.ev-more { color:inherit; }
+.ev-more[href] { cursor:pointer; }
 .launch-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 </style>
 <noscript><style>
@@ -1438,20 +1444,20 @@ html.flow .cp .cflow .cn-h { color:#fff; }
         <li class="mn-c" style="--n:1"><a href="/easi-omics-v2/#aim" data-route="#aim">Our aim</a></li>
         <li class="mn-c" style="--n:2"><a href="/easi-omics-v2/#offer" data-route="#offer">Our offer</a></li>
         <li class="mn-c" style="--n:3"><a href="/easi-omics-v2/#network" data-route="#network">Our network</a></li>
-        <li class="g mn-c" style="--n:4"><span class="mn-tag t10">Opening Feb27</span><a href="/easi-omics-v2/call-1/" data-route="#call-1">Call for Proposal 1</a></li>
-        <li class="off mn-c" style="--n:5"><span>Call for Proposal 2</span></li>
-        <li class="off mn-c" style="--n:6"><span>Call for Proposal 3</span></li>
+        <li class="g mn-c" style="--n:4"><span class="mn-tag t10">Planned Feb27</span><a href="/easi-omics-v2/call-1/" data-route="#call-1">Call for Proposal 1</a></li>
+        <li class="mn-c" style="--n:5"><a role="link" aria-disabled="true" data-placeholder="call_2_url">Call for Proposal 2 <small class="placeholder-status">Soon</small></a></li>
+        <li class="mn-c" style="--n:6"><a role="link" aria-disabled="true" data-placeholder="call_3_url">Call for Proposal 3 <small class="placeholder-status">Soon</small></a></li>
         <li class="g mn-c" style="--n:7"><a href="/easi-omics-v2/#impact" data-route="#impact">Expected impact</a></li>
-        <li class="off mn-c" style="--n:8"><span>Success stories</span></li>
-        <li class="mn-c" style="--n:9"><span class="pend">News</span></li>
+        <li class="mn-c" style="--n:8"><a href="/easi-omics-v2/#stories" data-route="#stories">Success stories</a></li>
+        <li class="mn-c" style="--n:9"><a role="link" aria-disabled="true" data-placeholder="news_url">News <small class="placeholder-status">Soon</small></a></li>
         <li class="mn-c" style="--n:10"><a href="/easi-omics-v2/#events" data-route="#events">Events</a></li>
         <li class="mn-c" style="--n:11"><a href="/easi-omics-v2/#contact" data-route="#contact">Contact</a></li>
       </ul>
       <ul class="mn-x abs bl t12" style="--x:206.1;--b:502.1">
         <li class="mn-c" style="--n:12"><a class="ar" href="mailto:contact@easi-omics.eu"><span class="aw" aria-hidden="true">→</span> <span class="u">General Enquiries</span></a></li>
-        <li class="mn-c" style="--n:13"><a class="ar" role="link" aria-disabled="true"><span class="aw" aria-hidden="true">→</span> <span class="u">Newsletter</span></a></li>
-        <li class="g mn-c" style="--n:14"><a class="ar" role="link" aria-disabled="true"><span class="aw" aria-hidden="true">→</span> <span class="u">LinkedIn</span></a></li>
-        <li class="mn-c" style="--n:15"><a class="ar" role="link" aria-disabled="true"><span class="aw" aria-hidden="true">→</span> <span class="u">Blue Sky</span></a></li>
+        <li class="mn-c" style="--n:13"><a class="ar" role="link" aria-disabled="true" data-placeholder="newsletter_url"><span class="aw" aria-hidden="true">→</span> <span class="u">Newsletter</span> <small class="placeholder-status">Soon</small></a></li>
+        <li class="g mn-c" style="--n:14"><a class="ar" role="link" aria-disabled="true" data-placeholder="linkedin_url"><span class="aw" aria-hidden="true">→</span> <span class="u">LinkedIn</span> <small class="placeholder-status">Soon</small></a></li>
+        <li class="mn-c" style="--n:15"><a class="ar" role="link" aria-disabled="true" data-placeholder="bluesky_url"><span class="aw" aria-hidden="true">→</span> <span class="u">Blue Sky</span> <small class="placeholder-status">Soon</small></a></li>
       </ul>
     </nav>
     <section class="mn-cfp" aria-labelledby="cfp-h">
@@ -1897,18 +1903,18 @@ html.flow .cp .cflow .cn-h { color:#fff; }
         <article class="sc rv-card" data-cat="transcriptomics proteomics combinations" data-impact="" style="--d:.15s">
           <p class="mono abs bl t12" style="--x:17.1;--b:94.8">/0.1</p>
           <h3 class="abs bl t20" style="--x:155.3;--b:76.7">Multi-omics predictors of <br class="d-br">chemotherapy resistance in <br class="d-br">pancreatic cancer organoids</h3>
-          <div class="sc-i abs bl t12" style="--x:494.5;--b:75"><p><a class="u" href="#">Institute of Molecular Oncology</a><br>University of Tartu Medical Faculty</p><p class="sc-c">Estonia</p></div>
+          <div class="sc-i abs bl t12" style="--x:494.5;--b:75"><p><a class="u" role="link" aria-disabled="true" data-placeholder="story_organoids_organisation_url">Institute of Molecular Oncology <small class="placeholder-status">Soon</small></a><br>University of Tartu Medical Faculty</p><p class="sc-c">Estonia</p></div>
           <div class="sc-m abs" style="--x:772.4;--y:74.2;--w:30.2;--h:7.3" aria-hidden="true"><i style="--l:0;--w:4.5;background:#fff056"></i><i style="--l:6.5;--w:4.7;background:#000"></i><i style="--l:14.6;--w:15.6;background:#ff00e2"></i></div>
           <p class="tg mono abs bl t10" style="--x:877.5;--b:74.6">// Transcriptomics (single-cell)<br>// Proteomics (mass spectrometry)</p>
-          <a class="sc-a abs" href="#" style="--x:1229;--y:63.4;--w:14.6;--h:13" aria-label="Multi-omics predictors of chemotherapy resistance in pancreatic cancer organoids"><svg viewBox="0 0 14.6 13" aria-hidden="true"><path d="M0 6.5H13M7.4 1 13 6.5 7.4 12" fill="none" stroke="#000" stroke-width="2.1"/></svg></a>
+          <a class="sc-a abs" style="--x:1229;--y:63.4;--w:14.6;--h:13" role="link" aria-disabled="true" aria-label="Multi-omics predictors of chemotherapy resistance in pancreatic cancer organoids — coming soon" data-placeholder="story_organoids_url"><svg viewBox="0 0 14.6 13" aria-hidden="true"><path d="M0 6.5H13M7.4 1 13 6.5 7.4 12" fill="none" stroke="#000" stroke-width="2.1"/></svg> <small class="placeholder-status">Soon</small></a>
         </article>
         <article class="sc rv-card" data-cat="proteomics epigenomics combinations" data-impact="" style="--d:.25s">
           <p class="mono abs bl t12" style="--x:17.1;--b:94.8">/0.2</p>
           <h3 class="abs bl t20" style="--x:155.3;--b:76.7">Blood-based multi-omics <br class="d-br">biomarkers for early <br class="d-br">Parkinson’s disease</h3>
-          <div class="sc-i abs bl t12" style="--x:494.5;--b:75"><p><a class="u" href="#">SynaptiQ Diagnostics S.L.</a></p><p class="sc-c">Spain</p></div>
+          <div class="sc-i abs bl t12" style="--x:494.5;--b:75"><p><a class="u" role="link" aria-disabled="true" data-placeholder="story_parkinsons_organisation_url">SynaptiQ Diagnostics S.L. <small class="placeholder-status">Soon</small></a></p><p class="sc-c">Spain</p></div>
           <div class="sc-m abs" style="--x:782.4;--y:78.5;--w:46.9;--h:7.3" aria-hidden="true"><i style="--l:0;--w:17.6;background:#00ff00"></i><i style="--l:27.5;--w:5.2;background:#000"></i><i style="--l:34.4;--w:4.7;background:#00fffb"></i><i style="--l:41.7;--w:5.2;background:#ff00e2"></i></div>
           <p class="tg mono abs bl t10" style="--x:877.5;--b:74.6">// Proteomics (affinity-based)<br>// Epigenomics (DNA methylation)</p>
-          <a class="sc-a abs" href="#" style="--x:1229;--y:63.4;--w:14.6;--h:13" aria-label="Blood-based multi-omics biomarkers for early Parkinson’s disease"><svg viewBox="0 0 14.6 13" aria-hidden="true"><path d="M0 6.5H13M7.4 1 13 6.5 7.4 12" fill="none" stroke="#000" stroke-width="2.1"/></svg></a>
+          <a class="sc-a abs" style="--x:1229;--y:63.4;--w:14.6;--h:13" role="link" aria-disabled="true" aria-label="Blood-based multi-omics biomarkers for early Parkinson’s disease — coming soon" data-placeholder="story_parkinsons_url"><svg viewBox="0 0 14.6 13" aria-hidden="true"><path d="M0 6.5H13M7.4 1 13 6.5 7.4 12" fill="none" stroke="#000" stroke-width="2.1"/></svg> <small class="placeholder-status">Soon</small></a>
         </article>
         <p class="sl-empty t14" hidden>No success stories match your selection.</p>
       </div>
@@ -1955,7 +1961,7 @@ html.flow .cp .cflow .cn-h { color:#fff; }
           <div class="ev-d"><p class="mono abs bl t48" style="--x:50.4;--b:77.7">10</p><p class="abs bl t12" style="--x:125.4;--b:67.1">DECEMBER ’26</p></div>
           <div class="ev-c">
             <dl class="ev-i abs bl t14" style="--x:102;--b:55.6"><dt class="mono t10">Event</dt><dd class="t14">15th CNAG symposium: Single Cell and Spatial Genomics</dd><dt class="mono t10">Location</dt><dd class="t14">Barcelona, Spain</dd><dt class="mono t10">Dates</dt><dd class="t14">10.12.2026</dd></dl>
-            <span class="ev-l abs bl t12" style="--x:909;--b:67.1"><span class="u pend">Link</span></span>
+            <span class="ev-l abs bl t12" style="--x:909;--b:67.1"><a class="u" role="link" aria-disabled="true" data-placeholder="event_cnag_symposium_url">Details <small class="placeholder-status">Soon</small></a></span>
             <span class="ev-a abs bl t20" style="--x:971.4;--b:68.8" aria-hidden="true">→</span>
           </div>
         </li>
@@ -1963,7 +1969,7 @@ html.flow .cp .cflow .cn-h { color:#fff; }
           <div class="ev-d"><p class="mono abs bl t48" style="--x:50.4;--b:77.7">13</p><p class="abs bl t12" style="--x:125.4;--b:67.1">JANUARY ’27</p></div>
           <div class="ev-c">
             <dl class="ev-i abs bl t14" style="--x:102;--b:55.6"><dt class="mono t10">Event</dt><dd class="t14">BMC Congress 2027</dd><dt class="mono t10">Location</dt><dd class="t14">Berlin, Germany</dd><dt class="mono t10">Dates</dt><dd class="t14">13.01.2027 - 15.01.2027</dd></dl>
-            <span class="ev-l abs bl t12" style="--x:909;--b:67.1"><span class="u pend">Link</span></span>
+            <span class="ev-l abs bl t12" style="--x:909;--b:67.1"><a class="u" role="link" aria-disabled="true" data-placeholder="event_bmc_congress_url">Details <small class="placeholder-status">Soon</small></a></span>
             <span class="ev-a abs bl t20" style="--x:971.4;--b:68.8" aria-hidden="true">→</span>
           </div>
         </li>
@@ -1971,7 +1977,7 @@ html.flow .cp .cflow .cn-h { color:#fff; }
           <div class="ev-d"><p class="mono abs bl t48" style="--x:50.4;--b:77.7">27</p><p class="abs bl t12" style="--x:125.4;--b:67.1">JANUARY ’27</p></div>
           <div class="ev-c">
             <dl class="ev-i abs bl t14" style="--x:102;--b:55.6"><dt class="mono t10">Event</dt><dd class="t14">The Festival of Genomics &amp; Biodata 2027</dd><dt class="mono t10">Location</dt><dd class="t14">London, UK</dd><dt class="mono t10">Dates</dt><dd class="t14">27.01.2027 - 28.01.2027</dd></dl>
-            <span class="ev-l abs bl t12" style="--x:909;--b:67.1"><span class="u pend">Link</span></span>
+            <span class="ev-l abs bl t12" style="--x:909;--b:67.1"><a class="u" role="link" aria-disabled="true" data-placeholder="event_festival_of_genomics_url">Details <small class="placeholder-status">Soon</small></a></span>
             <span class="ev-a abs bl t20" style="--x:971.4;--b:68.8" aria-hidden="true">→</span>
           </div>
         </li>
@@ -1979,13 +1985,13 @@ html.flow .cp .cflow .cn-h { color:#fff; }
           <div class="ev-d"><p class="mono abs bl t48" style="--x:50.4;--b:77.7">15</p><p class="abs bl t12" style="--x:125.4;--b:67.1">FEBRUARY ’27</p></div>
           <div class="ev-c">
             <dl class="ev-i abs bl t14" style="--x:102;--b:55.6"><dt class="mono t10">Event</dt><dd class="t14">EURORDIS Black Pearl Awards 2027</dd><dt class="mono t10">Location</dt><dd class="t14">Brussels, Belgium</dd><dt class="mono t10">Dates</dt><dd class="t14">15.02.2027</dd></dl>
-            <span class="ev-l abs bl t12" style="--x:909;--b:67.1"><span class="u pend">Link</span></span>
+            <span class="ev-l abs bl t12" style="--x:909;--b:67.1"><a class="u" role="link" aria-disabled="true" data-placeholder="event_black_pearl_awards_url">Details <small class="placeholder-status">Soon</small></a></span>
             <span class="ev-a abs bl t20" style="--x:971.4;--b:68.8" aria-hidden="true">→</span>
           </div>
         </li>
         <li class="el-empty t14" hidden>No events match your selection.</li>
       </ol>
-      <button class="ev-more abs rv-fx" type="button" style="--x:966;--y:953.5;--w:40;--h:40;--d:.6s" aria-label="More events" aria-disabled="true"><span class="t20" aria-hidden="true">→</span></button>
+      <a class="ev-more abs rv-fx" style="--x:966;--y:953.5;--w:40;--h:40;--d:.6s" role="link" aria-disabled="true" aria-label="More events — coming soon" data-placeholder="more_events_url"><span class="t20" aria-hidden="true">→</span> <small class="placeholder-status">Soon</small></a>
     </div>
   </section>
 
@@ -1993,15 +1999,15 @@ html.flow .cp .cflow .cn-h { color:#fff; }
   <section class="screen s-contact" id="contact" data-hd="white" data-nav="Contact" aria-label="Contact">
     <div class="st" style="--y0:173;--y1:925">
       <div class="fbs">
-        <a class="fb fb-n abs rv-card" role="link" aria-disabled="true" style="--x:301.1;--y:263.2;--w:645.3;--h:209.4;--d:.05s"><span class="abs bl t35" style="--x:37.9;--b:65.5">Subscribe to our Newsletter</span><span class="fb-a abs bl t38" style="--x:577.9;--b:66.3" aria-hidden="true">→</span></a>
+        <a class="fb fb-n abs rv-card" style="--x:301.1;--y:263.2;--w:645.3;--h:209.4;--d:.05s" role="link" aria-disabled="true" data-placeholder="newsletter_url"><span class="abs bl t35" style="--x:37.9;--b:65.5">Subscribe to our Newsletter</span><span class="fb-a abs bl t38" style="--x:577.9;--b:66.3" aria-hidden="true">→</span> <small class="placeholder-status">Soon</small></a>
         <a class="fb fb-g abs rv-card" href="mailto:contact@easi-omics.eu" style="--x:958.9;--y:263.2;--w:645.3;--h:209.4;--d:.15s"><span class="abs bl t35" style="--x:46.5;--b:65">General inquiries</span><span class="fb-a abs bl t38" style="--x:581.6;--b:66.3" aria-hidden="true">→</span></a>
       </div>
       <h2 class="ft-h mono abs bl t12 rv-fx" style="--x:305.1;--b:532.4;--d:.25s">FOLLOW US</h2>
       <ul class="ft-l abs bl t16 rv-fx" style="--x:305.1;--b:579.6;--d:.3s">
         <li><a class="ar" href="mailto:contact@easi-omics.eu"><span class="aw" aria-hidden="true">→</span> <span class="u">General Enquiries</span></a></li>
-        <li><a class="ar" role="link" aria-disabled="true"><span class="aw" aria-hidden="true">→</span> <span class="u">Newsletter</span></a></li>
-        <li class="g"><a class="ar" role="link" aria-disabled="true"><span class="aw" aria-hidden="true">→</span> <span class="u">LinkedIn</span></a></li>
-        <li><a class="ar" role="link" aria-disabled="true"><span class="aw" aria-hidden="true">→</span> <span class="u">Blue Sky</span></a></li>
+        <li><a class="ar" role="link" aria-disabled="true" data-placeholder="newsletter_url"><span class="aw" aria-hidden="true">→</span> <span class="u">Newsletter</span> <small class="placeholder-status">Soon</small></a></li>
+        <li class="g"><a class="ar" role="link" aria-disabled="true" data-placeholder="linkedin_url"><span class="aw" aria-hidden="true">→</span> <span class="u">LinkedIn</span> <small class="placeholder-status">Soon</small></a></li>
+        <li><a class="ar" role="link" aria-disabled="true" data-placeholder="bluesky_url"><span class="aw" aria-hidden="true">→</span> <span class="u">Blue Sky</span> <small class="placeholder-status">Soon</small></a></li>
       </ul>
       <ul class="ft-k abs bl t15 rv-fx" style="--x:965.9;--b:574.1;--d:.35s">
         <li><a class="ar" href="/easi-omics-v2/legal-information/" data-route="#legal-information"><span class="aw" aria-hidden="true">→</span> <span class="u">Legal Information</span></a></li>
@@ -2277,13 +2283,13 @@ html.flow .cp .cflow .cn-h { color:#fff; }
         <div class="cs-b t14 rv-fx" style="--d:.1s">
           <div class="ctab c0" role="table" aria-label="Further information and applicant support">
             <div class="ct-h mono t11" role="row"><span role="columnheader">Resource</span><span role="columnheader">Link or contact</span></div>
-            <div class="ct-r" role="row"><span role="cell">EASI-OMICS website</span><span role="cell"><a href="https://www.easi-omics.eu" target="_blank" rel="noopener">www.easi-omics.eu</a></span></div>
-            <div class="ct-r" role="row"><span role="cell">Call 1 Service Catalogue and contact persons</span><span role="cell">[Insert URL]</span></div>
-            <div class="ct-r" role="row"><span role="cell">ARIA application platform</span><span role="cell"><a href="mailto:emanuelaoldoni@eatris.eu">emanuelaoldoni@eatris.eu</a></span></div>
+            <div class="ct-r" role="row"><span role="cell">EASI-OMICS website</span><span role="cell"><a class="u" role="link" aria-disabled="true" data-placeholder="official_website_url">Official website <small class="placeholder-status">Soon</small></a></span></div>
+            <div class="ct-r" role="row"><span role="cell">Call 1 Service Catalogue and contact persons</span><span role="cell"><a class="u" href="/easi-omics-v2/call-1/catalogue-of-services/" data-route="#call-1/catalogue-of-services">View the catalogue</a></span></div>
+            <div class="ct-r" role="row"><span role="cell">ARIA application platform</span><span role="cell"><a class="u" role="link" aria-disabled="true" data-placeholder="call_1_application_url">Open ARIA <small class="placeholder-status">Soon</small></a></span></div>
             <div class="ct-r" role="row"><span role="cell">Call management and eligibility enquiries</span><span role="cell"><a href="mailto:emanuelaoldoni@eatris.eu">emanuelaoldoni@eatris.eu</a></span></div>
-            <div class="ct-r" role="row"><span role="cell">Multi-omics analysis contacts</span><span role="cell">[?????]</span></div>
+            <div class="ct-r" role="row"><span role="cell">Multi-omics analysis contacts</span><span role="cell"><a class="u" role="link" aria-disabled="true" data-placeholder="call_1_analysis_contacts">Analysis contacts <small class="placeholder-status">Soon</small></a></span></div>
           </div>
-          <p class="c-gap">Prospective applicants may attend an open information and Q&amp;A session that will be held on XXXX.</p>
+          <p class="c-gap">Information and Q&amp;A session. Date to be confirmed.</p>
           <p>Designated service and analysis experts will answer technical enquiries during a defined consultation period (1–15 February 2027).</p>
         </div>
       </section>
@@ -2344,26 +2350,26 @@ html.flow .cp .cflow .cn-h { color:#fff; }
     <div class="cw" data-hd="white">
       <div class="cst cap2">
         <i class="cw-r abs" style="--x:475.6;--y:82.9;--w:526.7"></i>
-        <h2 class="mono abs bl t10 rv-fx" style="--x:475;--b:110.3">APPLICATION PROCESS TIMELINE</h2>
+        <h2 class="mono abs bl t10 rv-fx" style="--x:475;--b:110.3">APPLICATION PROCESS TIMELINE (PROVISIONAL)</h2>
         <dl class="apt abs bl t14 rv-fx" style="--x:475.8;--b:165.4;--d:.1s">
           <dt>Call opening</dt><dd>01/02/2027</dd>
           <dt>Technical consultation period</dt><dd>01 – 15/02/2027</dd>
-          <dt>Info &amp; Q&amp;A session</dt><dd>TBC</dd>
+          <dt>Info &amp; Q&amp;A session</dt><dd>Date to be confirmed</dd>
           <dt>Submission deadline</dt><dd>01/04/2027</dd>
         </dl>
         <i class="cw-r abs" style="--x:475.6;--y:278.4;--w:526.7"></i>
         <h2 class="mono abs bl t10 rv-fx" style="--x:475;--b:305.8;--d:.15s">APPLICATION PROCESS RESOURCES</h2>
         <ul class="apr abs bl t14 rv-fx" style="--x:475.8;--b:343.2;--d:.2s">
-          <li><a class="ar" href="data:text/calendar;charset=utf-8;base64,QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL0VBU0ktT01JQ1MvL0NhbGwgMS8vRU4NCkNBTFNDQUxFOkdSRUdPUklBTg0KTUVUSE9EOlBVQkxJU0gNClgtV1ItQ0FMTkFNRTpFQVNJLU9NSUNTIENhbGwgMQ0KQkVHSU46VkVWRU5UDQpVSUQ6ZWFzaS1vbWljcy1jYWxsLTEtb3BlbmluZ0BlYXNpLW9taWNzLmV1DQpEVFNUQU1QOjIwMjYxMjAzVDAwMDAwMFoNCkRUU1RBUlQ7VkFMVUU9REFURToyMDI3MDIwMQ0KRFRFTkQ7VkFMVUU9REFURToyMDI3MDIwMg0KU1VNTUFSWTpFQVNJLU9NSUNTIENhbGwgMSDCtyBDYWxsIG9wZW5pbmcNCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KVUlEOmVhc2ktb21pY3MtY2FsbC0xLWNvbnN1bHRhdGlvbkBlYXNpLW9taWNzLmV1DQpEVFNUQU1QOjIwMjYxMjAzVDAwMDAwMFoNCkRUU1RBUlQ7VkFMVUU9REFURToyMDI3MDIwMQ0KRFRFTkQ7VkFMVUU9REFURToyMDI3MDIxNg0KU1VNTUFSWTpFQVNJLU9NSUNTIENhbGwgMSDCtyBUZWNobmljYWwgY29uc3VsdGF0aW9uIHBlcmlvZA0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6ZWFzaS1vbWljcy1jYWxsLTEtZGVhZGxpbmVAZWFzaS1vbWljcy5ldQ0KRFRTVEFNUDoyMDI2MTIwM1QwMDAwMDBaDQpEVFNUQVJUO1ZBTFVFPURBVEU6MjAyNzA0MDENCkRURU5EO1ZBTFVFPURBVEU6MjAyNzA0MDINClNVTU1BUlk6RUFTSS1PTUlDUyBDYWxsIDEgwrcgU3VibWlzc2lvbiBkZWFkbGluZQ0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K" download="easi-omics-call-1.ics" data-ics><span class="aw" aria-hidden="true">→</span> <span class="u">Sync Application Schedule to your calendar (.ics)</span></a></li>
-          <li><span class="ar"><span class="aw" aria-hidden="true">→</span> <span class="u pend">Subscribe to Call 1 Notification</span></span></li>
+          <li><a class="ar" href="data:text/calendar;charset=utf-8;base64,QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL0VBU0ktT01JQ1MvL0NhbGwgMS8vRU4NCkNBTFNDQUxFOkdSRUdPUklBTg0KTUVUSE9EOlBVQkxJU0gNClgtV1ItQ0FMTkFNRTpFQVNJLU9NSUNTIENhbGwgMQ0KQkVHSU46VkVWRU5UDQpVSUQ6ZWFzaS1vbWljcy1jYWxsLTEtb3BlbmluZ0BlYXNpLW9taWNzLmV1DQpEVFNUQU1QOjIwMjYxMjAzVDAwMDAwMFoNCkRUU1RBUlQ7VkFMVUU9REFURToyMDI3MDIwMQ0KRFRFTkQ7VkFMVUU9REFURToyMDI3MDIwMg0KU1VNTUFSWTpFQVNJLU9NSUNTIENhbGwgMSDCtyBDYWxsIG9wZW5pbmcNCkVORDpWRVZFTlQNCkJFR0lOOlZFVkVOVA0KVUlEOmVhc2ktb21pY3MtY2FsbC0xLWNvbnN1bHRhdGlvbkBlYXNpLW9taWNzLmV1DQpEVFNUQU1QOjIwMjYxMjAzVDAwMDAwMFoNCkRUU1RBUlQ7VkFMVUU9REFURToyMDI3MDIwMQ0KRFRFTkQ7VkFMVUU9REFURToyMDI3MDIxNg0KU1VNTUFSWTpFQVNJLU9NSUNTIENhbGwgMSDCtyBUZWNobmljYWwgY29uc3VsdGF0aW9uIHBlcmlvZA0KRU5EOlZFVkVOVA0KQkVHSU46VkVWRU5UDQpVSUQ6ZWFzaS1vbWljcy1jYWxsLTEtZGVhZGxpbmVAZWFzaS1vbWljcy5ldQ0KRFRTVEFNUDoyMDI2MTIwM1QwMDAwMDBaDQpEVFNUQVJUO1ZBTFVFPURBVEU6MjAyNzA0MDENCkRURU5EO1ZBTFVFPURBVEU6MjAyNzA0MDINClNVTU1BUlk6RUFTSS1PTUlDUyBDYWxsIDEgwrcgU3VibWlzc2lvbiBkZWFkbGluZQ0KRU5EOlZFVkVOVA0KRU5EOlZDQUxFTkRBUg0K" download="easi-omics-call-1.ics" data-ics><span class="aw" aria-hidden="true">→</span> <span class="u">Download provisional calendar (.ics)</span></a></li>
+          <li><span class="ar"><span class="aw" aria-hidden="true">→</span> <a class="u" role="link" aria-disabled="true" data-placeholder="call_1_notifications_url">Subscribe to Call 1 notifications <small class="placeholder-status">Soon</small></a></span></li>
         </ul>
         <i class="cw-r abs" style="--x:1052.5;--y:82.9;--w:565"></i>
         <h2 class="mono abs bl t10 rv-fx" style="--x:1052;--b:110.3;--d:.05s">APPLICATION PROCESS GUIDE</h2>
         <ol class="gsl">
-          <li class="gs gs-1 abs rv-card" style="--x:1050.3;--y:143.9;--w:566.8;--h:64;--d:0.10s"><span class="abs bl t13" style="--x:39.1;--b:36.8">01</span><span class="abs bl t13" style="--x:82.9;--b:36.8">Access the ARIA platform</span><span class="gs-l abs bl t12" style="--x:422.1;--b:36.7"><span class="u pend">ARIA Platform</span></span><span class="gs-a abs bl t20" style="--x:524.2;--b:40.5" aria-hidden="true">→</span></li>
+          <li class="gs gs-1 abs rv-card" style="--x:1050.3;--y:143.9;--w:566.8;--h:64;--d:0.10s"><span class="abs bl t13" style="--x:39.1;--b:36.8">01</span><span class="abs bl t13" style="--x:82.9;--b:36.8">Access the ARIA platform</span><span class="gs-l abs bl t12" style="--x:422.1;--b:36.7"><a class="u" role="link" aria-disabled="true" data-placeholder="call_1_application_url">ARIA platform <small class="placeholder-status">Soon</small></a></span><span class="gs-a abs bl t20" style="--x:524.2;--b:40.5" aria-hidden="true">→</span></li>
           <li class="gs abs rv-card" style="--x:1050.3;--y:210.2;--w:566.8;--h:64;--d:0.18s"><svg class="olc" viewBox="0 0 566.8 64" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 .5H551.6L566.3 15.2V63.5H.5Z"/></svg><span class="abs bl t13" style="--x:39.1;--b:36.8">02</span><span class="abs bl t13" style="--x:82.9;--b:36.8">Access the open call and check eligibility</span></li>
           <li class="gs abs rv-card" style="--x:1050.3;--y:276.5;--w:566.8;--h:64;--d:0.26s"><svg class="olc" viewBox="0 0 566.8 64" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 .5H551.6L566.3 15.2V63.5H.5Z"/></svg><span class="abs bl t13" style="--x:39.1;--b:36.8">03</span><span class="abs bl t13" style="--x:82.9;--b:36.8">Explore the catalogue to select the services for your project</span></li>
-          <li class="gs abs rv-card" style="--x:1050.3;--y:342.9;--w:566.8;--h:64;--d:0.34s"><svg class="olc" viewBox="0 0 566.8 64" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 .5H551.6L566.3 15.2V63.5H.5Z"/></svg><span class="abs bl t13" style="--x:39.1;--b:36.8">04</span><span class="abs bl t13" style="--x:82.9;--b:36.8">Complete the proposal template</span></li>
+          <li class="gs abs rv-card" style="--x:1050.3;--y:342.9;--w:566.8;--h:64;--d:0.34s"><svg class="olc" viewBox="0 0 566.8 64" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 .5H551.6L566.3 15.2V63.5H.5Z"/></svg><span class="abs bl t13" style="--x:39.1;--b:36.8">04</span><span class="abs bl t13" style="--x:82.9;--b:36.8"><a class="u" role="link" aria-disabled="true" data-placeholder="call_1_proposal_template_url">Complete the proposal template <small class="placeholder-status">Soon</small></a></span></li>
           <li class="gs abs rv-card" style="--x:1050.3;--y:409.2;--w:566.8;--h:64;--d:0.42s"><svg class="olc" viewBox="0 0 566.8 64" preserveAspectRatio="none" aria-hidden="true"><path d="M.5 .5H551.6L566.3 15.2V63.5H.5Z"/></svg><span class="abs bl t13" style="--x:39.1;--b:36.8">05</span><span class="abs bl t13" style="--x:82.9;--b:36.8">Review and submit your proposal before the deadline</span></li>
         </ol>
       </div>
@@ -2437,7 +2443,7 @@ html.flow .cp .cflow .cn-h { color:#fff; }
             <div class="cdet-a">
               <p class="mono t12" data-f="cat">GENOMICS</p>
               <h3 class="t20" id="cdet-h" data-f="name">Whole Genome <br>Sequencing <br>30x</h3>
-              <p class="cdet-e t12"><span class="ar"><span class="aw" aria-hidden="true">→</span> <span class="u pend">Technical enquiries</span></span></p>
+              <p class="cdet-e t12"><span class="ar"><span class="aw" aria-hidden="true">→</span> <a class="u" role="link" aria-disabled="true" data-placeholder="call_1_technical_enquiries">Technical enquiries <small class="placeholder-status">Soon</small></a></span></p>
             </div>
             <dl class="cdet-t">
               <div class="cdr"><dt class="mono t10">SERVICE <br>DESCRIPTION</dt><dd class="t14"><p data-f="desc">Whole-genome sequencing using short-read technology</p><dl class="kv" data-wgs-only><dt>Average coverage</dt><dd>30x</dd><dt>Read length</dt><dd>2x150b</dd></dl></dd></div>
