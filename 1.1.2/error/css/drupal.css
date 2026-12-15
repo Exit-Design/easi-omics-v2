@@ -441,3 +441,8 @@ html:not(.flow) .cm-b li+li{margin-top:calc(8 * var(--k))}
 html:not(.flow) .cm .cm-b{top:min(calc(var(--y) * var(--k) + var(--cmo)),calc(var(--sh) - 322 * var(--k)))}
 @media (max-height:860px){html:not(.flow) .cm .cm-b{top:min(calc(var(--y) * var(--k) + var(--cmo)),calc(var(--sh) - 243 * var(--k)))}}
 html.flow .cm-b a{height:auto;min-height:56px;padding-top:10px;padding-bottom:10px}
+
+/* Keep both date columns inside the highlighted card. */
+.cc-h.cc-o { color: var(--cfp); }
+html:not(.flow) .cc-1 .cc-p > p { max-width: calc(178 * var(--k)); white-space: normal; overflow-wrap: anywhere; }
+html.flow .cc-1 .cc-p { min-width: 0; overflow-wrap: anywhere; }
