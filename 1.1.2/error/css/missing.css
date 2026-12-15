@@ -1,0 +1,14 @@
+body{overflow:auto}body:before{content:'';position:fixed;inset:0;background:linear-gradient(#1b003c40,#23003c60),url(../images/hero-poster.webp) center/cover}
+main.error-page{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:100svh;padding:calc(165 * var(--k)) 20px 70px;color:white}
+.error-page .mono{font-size:calc(14 * var(--k));letter-spacing:.02em;color:white;line-height:1.2}
+.error-page h1{font-size:calc(60 * var(--k));font-weight:400;line-height:1.05;margin:calc(24 * var(--k)) 0 0}
+.error-page .message{margin:calc(30 * var(--k)) 0 0;font-size:calc(20 * var(--k));line-height:1.2;text-wrap:balance}
+.error-page a.cta{display:flex;align-items:center;justify-content:space-between;margin-top:calc(85 * var(--k));width:calc(372.8 * var(--k));height:calc(79.4 * var(--k));padding:0 calc(62.4 * var(--k));font-size:calc(14 * var(--k))}
+.error-page .arrow{font-size:calc(19 * var(--k))}
+html.flow body:before{background:linear-gradient(#1b003c40,#23003c60),url(../images/hero-poster-p.webp) center/cover}
+html.flow main.error-page{padding:calc(var(--top) + 32px) 18px 32px}
+html.flow .error-page .mono{font-size:12px}
+html.flow .error-page h1{font-size:clamp(28px,8.35vw,46px);margin-top:20px}
+html.flow .error-page .message{font-size:15px;max-width:275px;margin-top:22px}
+html.flow .error-page a.cta{margin-top:66px;width:calc(247.7 * var(--m));height:calc(58.3 * var(--m));max-width:100%;padding:0 40px;font-size:14px}
+.s-contact .rv-fx,.s-contact .rv-card,.s-contact .dr{opacity:1;filter:none;transform:none}

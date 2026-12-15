@@ -1,0 +1,356 @@
+/* What Drupal adds around the design. */
+
+/* the administration toolbar pushes the header card down for whoever is logged in */
+body.toolbar-fixed .hd { margin-top: 39px; }
+body.toolbar-fixed.toolbar-horizontal.toolbar-tray-open .hd { margin-top: 79px; }
+
+/* messages and the edit tabs, shown to editors above the page */
+[data-drupal-messages] { position: relative; z-index: 80; padding: 12px 20px; background: #fff; font: 14px/1.4 var(--sans); border-bottom: 1px solid var(--soft); }
+
+/* Keyboard focus on phones, where the design shows none (docs/audit/report.md): the opening's call button
+   (its cut corner clips the design's outside outline) and the Filter bars of stories and events (a plum
+   outline on the plum bar). Drawn inside, in the design's own manner (.cc-hit, .cd-hit; white on plum as
+   for the filter's boxes). Only for keyboard focus (:focus-visible): taps and clicks show nothing new. */
+html.flow .cta:focus-visible { outline: 2px solid var(--plum); outline-offset: -5px; }
+html.flow .sp-t:focus-visible { outline: 2px solid #fff; outline-offset: -5px; border-radius: 0; }
+
+.easi-skip-link { position:fixed; z-index:9100; top:10px; left:10px; padding:10px 14px; transform:translateY(calc(-100% - 16px)); color:#21122f; background:#fff; border:1px solid #21122f; border-radius:6px; font:400 14px/1.35 system-ui,sans-serif; }
+.easi-skip-link:focus { transform:none; outline:3px solid #6e2c99; outline-offset:3px; }
+
+/* Preserve the calendar layout while keeping the page within the viewport. */
+html:not(.flow) .cpn[data-tab="application-process"] { overflow-x:clip; }
+html.flow .calv { width:min(calc(334 * var(--m)), 100vw); margin-left:calc((100% - min(calc(334 * var(--m)), 100vw)) / 2); }
+html.flow .cp .apt.t14 { grid-template-columns:minmax(0, max-content) minmax(0, max-content); }
+html.flow .cp .apt dt, html.flow .cp .apt dd { white-space:normal; overflow-wrap:anywhere; min-width:0; }
+@media (max-width:340px) { html.flow .nf-pg { max-width:min(100%, 85vw); } }
+
+/* Limit the down arrow to its first movement. */
+@media (prefers-reduced-motion: no-preference) {
+  .dn span { animation-iteration-count:1; }
+}
+
+/* Center the Offer layout in the space beside the Drupal sidebar. */
+html:not(.flow) body:has(#admin-toolbar) #offer { --offer-stage-unit: var(--k); }
+html:not(.flow) body:has(#admin-toolbar) #offer .st {
+  --k: min(var(--offer-stage-unit), calc((100vw - 32px) / 1465));
+}
+@supports (width: 1cqw) {
+  html:not(.flow) body:has(#admin-toolbar) #offer { container-type: inline-size; }
+  html:not(.flow) body:has(#admin-toolbar) #offer .st {
+    --k: min(var(--offer-stage-unit), calc((100cqw - 32px) / 1465));
+  }
+}
+html:not(.flow) body:has(#admin-toolbar) #offer :is(.ocard, .trk, .o-txt) {
+  left: calc((var(--x) - 23.8) * var(--k));
+}
+
+/* Preserve the mobile footer slot while fitting the official vector without distortion. */
+html.flow .ft-eu { aspect-ratio: 174 / 70; }
+
+/* Keep the fixed navigation reachable beside Drupal's editor sidebar. */
+body:has(#admin-toolbar) {
+  --easi-sidebar: var(--drupal-displace-offset-left, 0px);
+  --easi-content-width: calc(100vw - var(--easi-sidebar));
+  --easi-layout-unit: var(--k);
+}
+html:not(.flow) body:has(#admin-toolbar) :is(.hd, .mn-p) {
+  --k: min(var(--easi-layout-unit), calc((var(--easi-content-width) - 24px) / 1397.8));
+  left: calc(var(--easi-sidebar) + (var(--easi-content-width) - 1397.8 * var(--k)) / 2);
+}
+html.flow body:has(#admin-toolbar) .hd {
+  left: var(--easi-sidebar);
+  width: var(--easi-content-width);
+}
+html.flow body:has(#admin-toolbar) .mn-p {
+  margin-left: var(--easi-sidebar);
+}
+
+/* Laptop Call pages reserve a gutter after the fixed document links. */
+@media (min-width:1200px) and (max-width:1599.98px) {
+  html.in-call:not(.flow) .cp {
+    --call-gutter:24px;
+    --call-viewport:var(--easi-content-width, 100vw);
+    --call-origin:calc((var(--call-viewport) - 1920 * var(--k)) / 2);
+    --call-left:max(calc(var(--call-origin) + 446.3 * var(--k)),calc(271.3 * var(--k) + var(--call-gutter)));
+    --call-right:max(12px,calc((var(--call-viewport) - 1397.8 * var(--k)) / 2));
+    --call-width:calc(var(--call-viewport) - var(--call-left) - var(--call-right));
+    --call-header-unit:min(var(--k),calc((var(--call-viewport) - 24px) / 1397.8));
+    --call-panel-top:calc(164.4 * var(--call-header-unit));
+    --call-app-unit:min(var(--k),calc((var(--call-width) - 24px) / 1165));
+  }
+  html.in-call:not(.flow) .cp .cm {
+    left:calc(var(--easi-sidebar, 0px) + max(calc(-40 * var(--k)),var(--call-origin)));
+  }
+  /* Keep the status badge out of the fixed Call navigation on short screens. */
+  html.in-call:not(.flow) .cpn-g .cst .cg-tag {
+    left:0;
+  }
+  html.in-call:not(.flow) .cpn-g .cst,
+  html.in-call:not(.flow) .cflow,
+  html.in-call:not(.flow) .ccat,
+  html.in-call:not(.flow) .cpn-ap > .cw,
+  html.in-call:not(.flow) .cpn-ap > .cap {
+    width:var(--call-width);
+    margin-left:var(--call-left);
+    margin-right:var(--call-right);
+  }
+  html.in-call:not(.flow) .cflow,
+  html.in-call:not(.flow) .cpn-ap > .cap {
+    margin-top:var(--call-panel-top);
+  }
+  html.in-call:not(.flow) body:has(#admin-toolbar) .cflow {
+    --pp:min(calc(80 * var(--k)), 32px);
+  }
+  html.in-call:not(.flow) body:has(#admin-toolbar) .cflow .cs {
+    grid-template-columns:min(26%, calc(293.6 * var(--k))) minmax(0,1fr);
+  }
+  html.in-call:not(.flow) body:has(#admin-toolbar) .cflow .c3 :is(.ct-h,.ct-r) {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  html.in-call:not(.flow) body:has(#admin-toolbar) .cflow .ctl .ct-r {
+    grid-template-columns:minmax(0,1fr) min(20%,calc(100.3 * var(--k))) minmax(0,1fr);
+  }
+  html.in-call:not(.flow) body:has(#admin-toolbar) .cflow .ctab {
+    overflow-wrap:anywhere;
+  }
+  html.in-call:not(.flow) .cpn-ap > .cw {
+    border-radius:calc(6 * var(--k));
+  }
+  html.in-call:not(.flow) .cpn-ap .cap2 {
+    width:100%;
+    margin-left:0;
+  }
+  html.in-call:not(.flow) .cap > .abs,
+  html.in-call:not(.flow) .cap .cal-in .abs,
+  html.in-call:not(.flow) .cap2 > .abs,
+  html.in-call:not(.flow) .cap2 .gs {
+    left:calc(12px + (var(--x) - 465) * var(--call-app-unit));
+  }
+  html.in-call:not(.flow) .cap .cal-s,
+  html.in-call:not(.flow) .cap2 .cw-r,
+  html.in-call:not(.flow) .cap2 .gs {
+    width:calc(var(--w) * var(--call-app-unit));
+  }
+  html.in-call:not(.flow) .cap2 .gs > .abs {
+    left:calc(var(--x) * var(--call-app-unit));
+  }
+  html.in-call:not(.flow) .cap2 .apt {
+    width:calc(526.7 * var(--call-app-unit));
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:12px;
+  }
+  html.in-call:not(.flow) .cap2 .apt dt,
+  html.in-call:not(.flow) .cap2 .apt dd {
+    min-width:0;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  html.in-call:not(.flow) .cm :is(.cm-h.on-w,.cm-l .on-w,.cm-cat.on-w,.cm-x .on-w) {
+    color:inherit;
+  }
+  html.in-call:not(.flow) .cm .cm-b a.on-w {
+    background:#fff;
+  }
+  html.in-call:not(.flow) .ccat-r + .ccat-r,
+  html.in-call:not(.flow) .cdet + .ccat-r {
+    margin-top:max(var(--call-gutter),calc(33.7 * var(--k)));
+  }
+}
+
+/* Align the sheet to the Call area's left and right edges. */
+html:not(.flow) .cdet {
+  margin-left:calc(-1 * var(--call-left, var(--catl)));
+  width:var(--easi-content-width, 100vw);
+}
+html:not(.flow) .cdet-in {
+  --catalogue-title-width:min(calc(373.6 * var(--k)), 46%);
+  grid-template-columns:
+    var(--catalogue-title-width)
+    minmax(0, min(calc(565.5 * var(--k)), calc(100% - var(--catalogue-title-width))));
+  padding-right:24px;
+}
+html:not(.flow) .cdet .cdr {
+  grid-template-columns:calc(144 * var(--k)) minmax(0, 1fr);
+  overflow-wrap:anywhere;
+}
+html:not(.flow) .cdet .cdr > dt {
+  padding-right:calc(12 * var(--k));
+}
+html:not(.flow) .cdet .cdr > dt,
+html:not(.flow) .cdet .cdr > dt .nw {
+  white-space:normal;
+}
+/* Let specification values wrap when the phone sheet is too narrow for one line. */
+html.flow .cdet .kv dd {
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+
+/* Keep the archived-style card links visible on keyboard focus. */
+.cc-hit-secondary:focus-visible { outline-color: #fff; }
+.mc-n[href]:focus-visible { outline: 2px solid #000; outline-offset: -4px; }
+
+/* Match the Our Aim paragraph to the right edge of the rows below it. */
+html:not(.flow) .s-aim .aim-t {
+  width: calc(680.3 * var(--k));
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Let edited topics wrap inside the columns of the original Call cards. */
+html:not(.flow) .cc-1 .cc-d {
+  width: calc(365 * var(--k));
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html:not(.flow) .mc-1 .mc-topic {
+  width: calc(320 * var(--k));
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Later featured rows use the same badge placement as the first Call. */
+.cc-featured-row { position: relative; }
+html.flow .cc-featured-row { margin-top: calc(8 * var(--m)); }
+@media (max-width: 1479.98px), (min-width: 1680px) and (max-width: 1726.98px) {
+  /* Leave room for the badge above the card without covering the previous row. */
+  html:not(.flow) .cc-featured-row:has(> .cc-tag) {
+    margin-top: calc(31.4 * var(--k) + 6px);
+  }
+  html:not(.flow) .cl .cc-featured-row .cc-tag {
+    top: calc(-31.4 * var(--k) - 6px);
+  }
+}
+
+/* V9 opening cards share the same type scale and text baseline. */
+.s-hero .cta .t17 { --fz:13.6; --lz:15.2; --fm:10.4px; }
+html.flow .cta .t17 { --mf:9.6; }
+.cta.cta-w {
+  --corner:calc(22 * var(--k));
+  background:transparent;
+  color:#fff;
+  clip-path:none;
+  isolation:isolate;
+}
+.cta-w::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:rgba(154,111,180,.8);
+  clip-path:polygon(0 0,calc(100% - var(--corner)) 0,100% var(--corner),100% 100%,0 100%);
+}
+.cta-w .cta-d { color:rgba(255,255,255,.8); }
+html.flow .cta.cta-w {
+  --corner:calc(12.4 * var(--m));
+  margin-top:calc(4 * var(--m));
+  clip-path:none;
+}
+/* V9 reserves less space below the event when its two-line badge is present. */
+html.flow .cta-w:has(.cta-n) { margin-bottom:calc(-15.8 * var(--m)); }
+
+/* The badge straddles the cut edge. Reserve space for edited titles and badges. */
+.s-hero .cta-n {
+  z-index:3;
+  pointer-events:none;
+  padding:.4em .75em;
+  background:var(--plum);
+  color:#fff;
+  font-family:var(--mono);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  text-align:center;
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+html:not(.flow) .s-hero .cta-n {
+  font-size:calc(8.5 * var(--kt));
+  width:max-content;
+  max-width:calc(140 * var(--kt));
+  white-space:normal;
+  transform:translateX(-50%);
+}
+html:not(.flow) .s-hero .cta-w p {
+  max-width:calc(100% - 62.4 * var(--k) - 74 * var(--kt));
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+html.flow .s-hero .cta-n {
+  --mf:7;
+  line-height:1.35;
+  position:absolute;
+  top:calc(18 * var(--m));
+  left:50%;
+  width:max-content;
+  max-width:9.05em;
+  transform:translateX(calc(min(123.85 * var(--m), 50vw - 4.525em - 4px) - 50%));
+}
+html.flow .s-hero .cta-w p {
+  max-width:calc(100% - 100 * var(--m));
+  overflow-wrap:anywhere;
+}
+
+/* The revised six entries wrap inside the existing Call content margins. */
+html:not(.flow) .cpn-g .cst .cg-card.expanded {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2em;
+}
+html:not(.flow) .cg-card.expanded .cg-c > * { position: static; transform: none; width: auto; height: auto; }
+html:not(.flow) .cg-card.expanded .cg-c h2 { margin-bottom: 1em; }
+@media (min-width:2147px) {
+  html:not(.flow) .cpn-g .cst:has(.expanded) { height:auto; padding-top:calc(405 * var(--k)); }
+  html:not(.flow) .cpn-g .cst .cg-card.expanded, html:not(.flow) .cpn-g .cst:has(.expanded) .cg-com { position:relative; top:auto; height:auto; padding:calc(60 * var(--k)); }
+}
+.cs-b a, .cdet-t a, .s-aim a, .s-aimg a, .s-offer a, .s-impact a { text-decoration: underline; }
+
+.sd-in{margin-left:max(calc(var(--ox) + 324.4 * var(--k)),24px);width:min(calc(900 * var(--k)),calc(100vw - 48px));padding:calc(225.6 * var(--k)) 0 calc(160 * var(--k))}
+.sd-back{display:inline-block;margin-bottom:calc(30 * var(--k));color:#000}
+.sd-c{position:relative;background:#fff;padding:calc(44 * var(--k)) calc(48 * var(--k)) calc(64 * var(--k));clip-path:polygon(0 0,calc(100% - 57.9 * var(--k)) 0,100% calc(57.9 * var(--k)),100% 100%,0 100%)}
+.sd-k{display:flex;align-items:center;gap:calc(14 * var(--k));margin:0}
+.sd-m{position:relative;display:block;flex:none;width:calc(var(--w) * var(--k));height:calc(7.3 * var(--k))}
+.sd-h{margin:calc(24 * var(--k)) 0 0;font-weight:400}
+.sd-t{margin:calc(34 * var(--k)) 0 0;border-top:1px solid #c8c8c8}
+.sd-t>div{display:grid;grid-template-columns:calc(180 * var(--k)) minmax(0,1fr);padding:calc(12 * var(--k)) 0;border-bottom:1px solid #c8c8c8}
+.sd-t dt{color:var(--grey)}
+.sd-t dd{margin:0;color:#000}
+.sd-t .sd-tg{color:#000}
+.sd-b h2{margin:calc(36 * var(--k)) 0 calc(10 * var(--k));font-size:inherit;line-height:1.25;font-weight:600}
+.sd-b p{margin:0}
+html.flow .sd-in{margin:0 auto;max-width:var(--stw);padding:calc(var(--top) + 22 * var(--m)) var(--mx) calc(56 * var(--m))}
+html.flow .sd-back{margin:0 0 calc(14 * var(--m));font-size:calc(10 * var(--m));line-height:1.3}
+html.flow .sd-c{min-height:calc(var(--sh) - var(--top) - 90 * var(--m));padding:calc(22 * var(--m)) calc(20 * var(--m)) calc(40 * var(--m));clip-path:polygon(0 0,calc(100% - 22 * var(--m)) 0,100% calc(22 * var(--m)),100% 100%,0 100%)}
+html.flow .sd-k{gap:calc(12 * var(--m));font-size:calc(9 * var(--m));line-height:1}
+html.flow .sd-m{width:calc(var(--w) * var(--m));height:calc(6 * var(--m));margin-top:0}
+html.flow .sd-m i{left:calc(var(--l) * var(--m));width:calc(var(--w) * var(--m))}
+html.flow .sd-h{margin-top:calc(18 * var(--m));font-size:calc(20 * var(--m));line-height:1.12}
+html.flow .sd-t{margin-top:calc(18 * var(--m))}
+html.flow .sd-t>div{grid-template-columns:calc(70 * var(--m)) minmax(0,1fr);padding:calc(9 * var(--m)) 0}
+html.flow .sd-t dt{font-size:calc(7.5 * var(--m));line-height:1.45}
+html.flow .sd-t dd{font-size:calc(9.5 * var(--m));line-height:1.22}
+html.flow .sd-t .sd-tg{font-size:calc(7.5 * var(--m));line-height:1.3;white-space:nowrap}
+html.flow .sd-b{font-size:calc(10 * var(--m));line-height:1.2}
+html.flow .sd-b h2{margin:calc(24 * var(--m)) 0 calc(6 * var(--m));font-size:calc(10.5 * var(--m))}
+
+.section-mark { display:inline-block; width:2.8em; height:.5em; margin-right:.8em; background:linear-gradient(to right,#0000ff 0 38%,transparent 38% 44%,#00f2ff 44% 54%,transparent 54% 60%,#0000ff 60% 70%,transparent 70% 76%,#ff6000 76%); }
+
+.sd-k .sc-m { position:relative; inset:auto; transform:none; flex:none; }
+
+.cc-h { display:block; font-size:.55em; line-height:1.5; color:#000; white-space:nowrap; }
+.mc-d { font-size:.72em; line-height:1.5; opacity:.75; }
+.cg-tm { margin-left:.5em; white-space:nowrap; color:rgba(255,255,255,.5); font-size:.7em; }
+
+/* call 1, evaluation table: score column right-aligned like the characters table, header lined up with the rows, more room around the score */
+html:not(.flow) .ctab.cev .ct-h,html:not(.flow) .ctab.cev .ct-r{grid-template-columns:1fr calc(130 * var(--k));column-gap:calc(40 * var(--k))}
+html:not(.flow) .ctab.cev .ct-h{padding-left:calc(52.9 * var(--k));padding-right:calc(32 * var(--k))}
+html:not(.flow) .ctab.cev .ct-h>span:last-child,html:not(.flow) .ctab.cev .ct-r>span:last-child{text-align:right;white-space:nowrap}
+
+html.flow .cdet-t .cdr dd { min-width:0; overflow-wrap:anywhere; }
+
+/* success stories on phones, after the Keynote v17 fragment: the card shows who, where, the omics bar and the techniques, the arrow at its foot */
+html.flow .s-stories .sc-i .u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:calc(1.5 * var(--m))}
+html.flow .s-stories .sc-i.t12{--ml:1.35}
+html.flow .s-stories .sc-m{display:block;position:relative;height:calc(6 * var(--m));margin-top:calc(16 * var(--m))}
+html.flow .s-stories .sc .tg{display:block;margin-top:calc(10 * var(--m));padding-right:calc(40 * var(--m));--mf:8;--ml:1.2}
+html.flow .s-stories .sc-a{top:auto;bottom:calc(26 * var(--m))}
+html.flow .sd-t .sd-tg { white-space:normal; overflow-wrap:anywhere; }
+html.flow .sd-k .sc-m { display:block; height:calc(6 * var(--m)); margin-top:0; }
+html:not(.flow) .cdet-e a { color:inherit; }
