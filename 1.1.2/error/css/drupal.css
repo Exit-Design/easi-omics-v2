@@ -145,7 +145,8 @@ html.flow body:has(#admin-toolbar) .mn-p {
     white-space:normal;
     overflow-wrap:anywhere;
   }
-  html.in-call:not(.flow) .cm :is(.cm-h.on-w,.cm-l .on-w,.cm-cat.on-w,.cm-x .on-w) {
+  html.in-call:not(.flow) .cm :is(.cm-h.on-w,.cm-l .on-w,.cm-cat.on-w,.cm-x .on-w),
+  html.in-call:not(.flow) .cm :is(.cm-l,.cm-x) .on-w a {
     color:inherit;
   }
   html.in-call:not(.flow) .cm .cm-b a.on-w {
@@ -395,6 +396,8 @@ html:not(.flow) .cm-b a{height:auto;min-height:calc(54 * var(--k));padding-top:c
 html:not(.flow) .cm-b li+li{margin-top:calc(8 * var(--k))}
 html:not(.flow) .cm .cm-b{top:min(calc(var(--y) * var(--k) + var(--cmo)),calc(var(--sh) - 322 * var(--k)))}
 @media (max-height:860px){html:not(.flow) .cm .cm-b{top:min(calc(var(--y) * var(--k) + var(--cmo)),calc(var(--sh) - 243 * var(--k)))}}
+html.flow .cm-b { width:fit-content; max-width:100%; align-items:stretch; }
+html.flow .cm-b .cb-t { white-space:normal; overflow-wrap:anywhere; }
 html.flow .cm-b a{height:auto;min-height:56px;padding-top:10px;padding-bottom:10px}
 
 /* Keep both date columns inside the highlighted card. */
