@@ -411,3 +411,6 @@ html:not(.flow) .mc-1 .mc-dates {
 }
 
 .ev-a.ev-pend, .ev-l .pend { color: #767676; }
+
+.cn-h .cn-lc { text-transform: none; }
+html:not(.flow) .ctab.c0 .ct-r { column-gap: calc(64 * var(--k)); }
