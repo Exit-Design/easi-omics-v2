@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>EASI-OMICS | Website review 1.1.2</title><body><p>Opening EASI-OMICS…</p>
+<script>
+(async()=>{
+ const base='/easi-omics-v2/1.1.2/', route=location.pathname.slice(base.length).replace(/\/$/,'');
+ let token=location.hash.match(/^#view=([\w-]{43})$/)?.[1];
+ if(!token)token=sessionStorage.getItem(base);
+ if(!token)throw Error();
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(token.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ const raw=new Uint8Array(await (await fetch(base+'review.bin')).arrayBuffer());
+ const zip=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12));
+ const [pages,assets]=await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ const links=assets.map(([type,b])=>URL.createObjectURL(new Blob([Uint8Array.from(atob(b),c=>c.charCodeAt(0))],{type})));
+ try{sessionStorage.setItem(base,token)}catch{}
+ const page=pages[route].replace(/@@file(\d+)@@/g,(_,n)=>links[n]);
+ document.open();document.write(page);document.close();
+})().catch(()=>{document.querySelector('p').textContent='Please open the complete EASI-OMICS review link, including the part after #.'})
+</script></body></html>
