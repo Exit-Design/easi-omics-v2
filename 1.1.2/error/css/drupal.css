@@ -398,3 +398,36 @@ html:not(.flow) .cm-l a {
   min-height: 24px;
   line-height: max(24px, 1lh);
 }
+
+/* The Call page and highlighted card share one colour choice. */
+[data-badge-colour="magenta"] { --badge-bg: var(--cfp); }
+[data-badge-colour="purple"] { --badge-bg: var(--plum); }
+[data-badge-colour="grey"] { --badge-bg: #5e5e5e; }
+[data-badge-colour="white"] { --badge-bg: #fff; --badge-text: #000; }
+body .s-hero .cta-n[data-badge-colour],
+body :is(.cg-tag, .cc-tag)[data-badge-colour] {
+  background: var(--badge-bg);
+  color: var(--badge-text, #fff);
+}
+html body :is(.cpn-g, .s-calls) [data-badge-colour] .mono.t15 {
+  color: var(--badge-text, #fff);
+}
+
+/* Keep edited dates within the existing column at narrow widths. */
+.cg-dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px clamp(6px, 100% - 243px, calc(52 * var(--k)));
+}
+.cg-dd > div { max-width: 100%; }
+.cg-dd > div > * { white-space: normal; overflow-wrap: anywhere; }
+.cg-dt .cg-tm { display: block; margin: .35em 0 0; font-size: .62em; }
+html:not(.flow) .cpn-g .cst .cg-dd > div > * + * { margin-top: calc(14 * var(--k)); }
+html:not(.flow) .cpn-g .cst .cg-dt .cg-tm { margin-top: .15em; line-height: 1.2; }
+html:not(.flow) .cpn-g .cst .cg-pd > .cg-50 { margin-top: calc(22 * var(--k)); }
+html:not(.flow) .cpn-g .cst .cg-h { margin-top: calc(32 * var(--k)); }
+html.flow .cg-pd .cg-dd { grid-column: 1 / -1; column-gap: calc(32 * var(--m)); }
+html.flow .cg-pd > .t10 { grid-column: 1 / -1; }
+@media (max-width: 370px) {
+  html.flow .cg-pd .cg-dd { column-gap: 10px; }
+}
