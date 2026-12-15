@@ -12,7 +12,11 @@
     toggle.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-hidden', String(!open));
     document.querySelectorAll('main,footer,.hd-logo').forEach(el => el.inert = open);
-    if (!open) toggle.focus({preventScroll: true});
+    if (open) {
+      menu.querySelector('a[href]')?.focus({preventScroll: true});
+    } else {
+      toggle.focus({preventScroll: true});
+    }
   }
   toggle.addEventListener('click', () => show(!root.classList.contains('menu-open')));
   document.addEventListener('keydown', e => {
