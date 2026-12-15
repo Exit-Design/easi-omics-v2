@@ -374,6 +374,7 @@ html.flow .cp-bg i{background-image:var(--pgy)}
 .cm-l.t16{--lz:18}
 .cm-l li{position:relative}
 .cm-l a,.cm-l span{display:inline-block;white-space:nowrap}
+.cm-l a:focus-visible{outline-color:#fff}
 .cm-l .off{opacity:.32}
 .cm-l a::before,.cm-cl::before{content:"→";position:absolute;left:calc(-38.1 * var(--k));opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .45s var(--ease)}
 .cm-cl::before{left:calc(-43.4 * var(--k))}
