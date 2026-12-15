@@ -270,7 +270,7 @@ html.flow .nd-more .ngrid{grid-template-columns:1fr;margin-top:0}
 /* the footer, repeated under the call page and every article */
 .ft-copy{min-height:0;color:#000}
 .ft-copy a{color:#000}
-.ft-copy .ft-k a{color:var(--grey)}
+.ft-copy .ft-k a{color:#767676}
 .ft-copy .mono{color:var(--mute)}
 html:not(.in-call) .ft-call{display:none}
 /* the call page ends with its content: on a tall screen no empty purple band is left above the footer */
@@ -733,7 +733,7 @@ html.flow .ccat-r+.ccat-r{margin-top:calc(30 * var(--m))}
 html.flow .ccat-r h2{padding:0;margin-bottom:calc(12 * var(--m));--mf:13}
 html.flow .ccat-l{gap:calc(8 * var(--m))}
 html.flow .ccard{width:calc((100% - 16 * var(--m)) / 3);height:calc(138 * var(--m));clip-path:polygon(0 0,calc(100% - 30 * var(--m)) 0,100% calc(30 * var(--m)),100% 100%,0 100%)}
-html.flow .ccard>*{left:calc(11 * var(--m));margin-top:0}
+html.flow .ccard>:not(.cd-hit){left:calc(11 * var(--m));margin-top:0}
 html.flow .cd-k{top:calc(14 * var(--m))}
 html.flow .cd-t{top:calc(40 * var(--m))}
 html.flow .cd-t.t14{--mf:12.5;--ml:1.12}
@@ -794,7 +794,8 @@ html:not(.flow) .cpn>.cst:first-child,html:not(.flow) .cap{margin-top:var(--cpt)
 /* catalogue: a chosen service opens its sheet under its row */
 .ccat{margin-left:var(--catl);width:min(calc(1300 * var(--k)),calc(100vw - var(--catl) - 96px))}
 .cd-hit{position:absolute;inset:0;left:0;z-index:2;width:100%;height:100%;cursor:pointer}
-.cd-hit:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+/* Keep the browser's focus ring inside the clipped card. */
+.cd-hit:focus-visible{outline:revert;outline-offset:-4px}
 .ccard{transition:background-color .3s var(--ease),color .3s}
 .ccard:hover{background:rgba(255,255,255,.34)}
 .ccard.sel,.ccard.sel:hover{background:#fff;color:#000}
@@ -868,7 +869,7 @@ html:not(.flow) .cpn>.cst:first-child,html:not(.flow) .cap{margin-top:var(--cpt)
 .fb:hover .fb-a,.fb:focus-visible .fb-a{transform:translateX(calc(6 * var(--k)))}
 .ft-h{color:var(--mute)}
 .ft-l li.g{margin-top:var(--lh)}
-.ft-k{color:var(--grey)}
+.ft-k{color:#767676}
 .ft-k .ar:hover .u{color:#000}
 .ft-r{display:block;height:1px;background:#e4e4e4}
 .ft-logo{object-fit:contain;object-position:0 50%}

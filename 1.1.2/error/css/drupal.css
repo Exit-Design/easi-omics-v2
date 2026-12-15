@@ -354,3 +354,47 @@ html.flow .s-stories .sc-a{top:auto;bottom:calc(26 * var(--m))}
 html.flow .sd-t .sd-tg { white-space:normal; overflow-wrap:anywhere; }
 html.flow .sd-k .sc-m { display:block; height:calc(6 * var(--m)); margin-top:0; }
 html:not(.flow) .cdet-e a { color:inherit; }
+
+/* Secondary text on white panels. Keep the original grey for borders and icons. */
+.ag > .mono, .ag-d, .gcard .mono, .gc-d, .ocard > .mono,
+.np-d, .nf-c .mono, .ev-i dt, .cc-1 .cc-st, .cc-1 > .cc-d,
+.cflow, .cw .mono, .cdet .mono, .sd-t dt {
+  --grey: #767676;
+}
+
+/* The phone layout stacks the Call sections on one continuous background. */
+.cp .cg-pd .cg-tm, .cp .cg-50 { color: #fff; }
+.cp[data-tab="glance"] .cp-bg i, html.flow .cp-bg i {
+  --pg-st: #41265d 0%, #40245d 10%, #4b2965 25%, #553374 40%, #5d397d 50%,
+           #6a4387 60%, #7b5199 75%, #865ba1 90%, #8e63a8 100%;
+  --pgx: linear-gradient(90deg, var(--pg-st));
+  --pgy: linear-gradient(180deg, var(--pg-st));
+}
+html.flow .cp { background: #8e63a8; }
+.cp .cg-com { background: linear-gradient(90deg, #79658c, #8b64a4); }
+html.flow .cp .cg-com { background: linear-gradient(180deg, #79658c, #8b64a4); }
+
+/* Keep carousel icons centred at their original size. */
+html.flow .s-aimg .pg, html.flow .ocar .pg, html.flow #network .pg { min-width: 24px; }
+
+/* Secondary text on the coordinator card and the event date tile. */
+.pc-k .pc-t, .pc-k .pc-w a,
+html.flow .np-k .np-t, html.flow .np-k .np-w, html.flow .np-k .np-w a {
+  color: #d7d7d7;
+}
+.ev-d .t12 { color: #595959; }
+
+/* Search and service category labels on the purple catalogue background. */
+.cp .ccat-q label, .cp .ccat-r > h2 { color: #fff; }
+
+/* Use existing bottom padding for the extra space between two partner links. */
+:is(.pc-w, .np-w):has(> a:nth-of-type(2)) {
+  margin-bottom: clamp(-22px, 2lh - 48px, 0px);
+}
+:is(.pc-w, .np-w):has(> a:nth-of-type(2)) > a,
+html:not(.flow) .ft-l .ar,
+html:not(.flow) .cm-l a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: max(24px, 1lh);
+}
