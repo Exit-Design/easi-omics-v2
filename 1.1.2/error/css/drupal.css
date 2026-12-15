@@ -409,3 +409,5 @@ html:not(.flow) .mc-1 .mc-dates {
   white-space:normal;
   overflow-wrap:anywhere;
 }
+
+.ev-a.ev-pend, .ev-l .pend { color: #767676; }
