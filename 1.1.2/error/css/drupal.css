@@ -401,3 +401,11 @@ html.flow .cm-b a{height:auto;min-height:56px;padding-top:10px;padding-bottom:10
 .cc-h.cc-o { color: var(--cfp); }
 html:not(.flow) .cc-1 .cc-p > p { max-width: calc(178 * var(--k)); white-space: normal; overflow-wrap: anywhere; }
 html.flow .cc-1 .cc-p { min-width: 0; overflow-wrap: anywhere; }
+
+/* The highlighted menu card uses the two published Call dates. */
+.mn-cfp .mc-dt { color:rgba(255,255,255,.6); }
+html:not(.flow) .mc-1 .mc-dates {
+  max-width:calc(174 * var(--k));
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
