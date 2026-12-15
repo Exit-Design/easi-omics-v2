@@ -149,6 +149,7 @@ html.flow body:has(#admin-toolbar) .mn-p {
   html.in-call:not(.flow) .cm :is(.cm-l,.cm-x) .on-w a {
     color:inherit;
   }
+  html.in-call:not(.flow) .cm .cm-b { min-width:188px; }
   html.in-call:not(.flow) .cm .cm-b a.on-w {
     background:#fff;
   }
