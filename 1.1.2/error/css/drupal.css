@@ -222,73 +222,29 @@ html.flow .cc-featured-row { margin-top: calc(8 * var(--m)); }
   }
 }
 
-/* V9 opening cards share the same type scale and text baseline. */
-.s-hero .cta .t17 { --fz:13.6; --lz:15.2; --fm:10.4px; }
-html.flow .cta .t17 { --mf:9.6; }
-.cta.cta-w {
-  --corner:calc(22 * var(--k));
-  background:transparent;
-  color:#fff;
-  clip-path:none;
-  isolation:isolate;
+/* Opening cards share their dates with the highlighted Call and Event. */
+.s-hero .cta .t17 { --fz:13.6; --lz:17; --fm:10.4px; white-space:normal; overflow-wrap:anywhere; }
+.s-hero .cta .cta-d { color:var(--cfp); }
+.s-hero .cta .cta-s { display:block; margin-top:.5em; font-size:.82em; color:#767676; }
+.s-hero .cta:focus-visible { outline:2px solid var(--plum); outline-offset:-5px; }
+html:not(.flow) .s-hero {
+  /* Leave room for the technologies, both cards and the down arrow. */
+  --hero-height:max(var(--sh), calc(800 * var(--k)));
+  height:var(--hero-height);
 }
-.cta-w::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:-1;
-  background:rgba(154,111,180,.8);
-  clip-path:polygon(0 0,calc(100% - var(--corner)) 0,100% var(--corner),100% 100%,0 100%);
+html:not(.flow) .s-hero :is(.hero-h, .hero-l) {
+  translate:0 min(0px, calc(var(--hero-height) / 2 - 450 * var(--k)));
 }
-.cta-w .cta-d { color:rgba(255,255,255,.8); }
-html.flow .cta.cta-w {
-  --corner:calc(12.4 * var(--m));
-  margin-top:calc(4 * var(--m));
-  clip-path:none;
+html:not(.flow) .s-hero .cta {
+  translate:0 min(0px, calc(var(--hero-height) / 2 - 492 * var(--k) - 8px));
 }
-/* V9 reserves less space below the event when its two-line badge is present. */
-html.flow .cta-w:has(.cta-n) { margin-bottom:calc(-15.8 * var(--m)); }
-
-/* The badge straddles the cut edge. Reserve space for edited titles and badges. */
-.s-hero .cta-n {
-  z-index:3;
-  pointer-events:none;
-  padding:.4em .75em;
-  background:var(--plum);
-  color:#fff;
-  font-family:var(--mono);
-  letter-spacing:.04em;
-  text-transform:uppercase;
-  text-align:center;
-  text-wrap:balance;
-  overflow-wrap:anywhere;
-}
-html:not(.flow) .s-hero .cta-n {
-  font-size:calc(8.5 * var(--kt));
-  width:max-content;
-  max-width:calc(140 * var(--kt));
-  white-space:normal;
-  transform:translateX(-50%);
-}
-html:not(.flow) .s-hero .cta-w p {
-  max-width:calc(100% - 62.4 * var(--k) - 74 * var(--kt));
-  white-space:normal;
-  overflow-wrap:anywhere;
-}
-html.flow .s-hero .cta-n {
-  --mf:7;
-  line-height:1.35;
-  position:absolute;
-  top:calc(18 * var(--m));
-  left:50%;
-  width:max-content;
-  max-width:9.05em;
-  transform:translateX(calc(min(123.85 * var(--m), 50vw - 4.525em - 4px) - 50%));
-}
-html.flow .s-hero .cta-w p {
-  max-width:calc(100% - 100 * var(--m));
-  overflow-wrap:anywhere;
-}
+html:not(.flow) .s-hero .cta p { max-width:calc(100% - 130 * var(--k)); }
+html:not(.flow) .s-hero .cta-w p { max-width:calc(100% - 90 * var(--k)); }
+html.flow .s-hero .st { padding-bottom:max(24px,calc(46 * var(--m))); }
+html.flow .s-hero .cta { height:calc(62 * var(--m)); margin-top:calc(54 * var(--m)); }
+html.flow .s-hero .cta.cta-w { margin-top:calc(3 * var(--m)); }
+html.flow .s-hero .cta .t17 { --mf:9.6; max-width:calc(100% - 106 * var(--m)); }
+html.flow .s-hero .cta-w .t17 { max-width:calc(100% - 70 * var(--m)); }
 
 /* The revised six entries wrap inside the existing Call content margins. */
 html:not(.flow) .cpn-g .cst .cg-card.expanded {
@@ -404,7 +360,6 @@ html:not(.flow) .cm-l a {
 [data-badge-colour="purple"] { --badge-bg: var(--plum); }
 [data-badge-colour="grey"] { --badge-bg: #5e5e5e; }
 [data-badge-colour="white"] { --badge-bg: #fff; --badge-text: #000; }
-body .s-hero .cta-n[data-badge-colour],
 body :is(.cg-tag, .cc-tag)[data-badge-colour] {
   background: var(--badge-bg);
   color: var(--badge-text, #fff);
